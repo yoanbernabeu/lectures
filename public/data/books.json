@@ -2142,7 +2142,7 @@
       "id": "c68bd0c1-5efc-42ba-b56e-e8ea6d572387",
       "googleBooksId": "IadFzwEACAAJ",
       "babelioBookId": "1434072",
-      "status": "to-read",
+      "status": "finished",
       "genres": [
         "sci-fi",
         "roman"
@@ -2154,7 +2154,10 @@
         "Elie Barbati"
       ],
       "imageUrl": "https://books.google.com/books/content?id=IadFzwEACAAJ&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE70EKsxpZ5MiiAW3m-uHU3W5NqwekTTzOU3r0UMfZ9uPLRp6BPlLZ93rqpv4QbJ3lRgWH50S6o7cynH_DLzoNhPP393DqFdkxpTntEXIdVQFl4QrEylHbyCr2-cPaxYkUoV52kZ0&source=gbs_api",
-      "description": "-----------------------------------<br><b>Thriller SF / Aventure</b><br>----------------------------------- <p>21 janvier 2228, calendrier terrestre. 19 h 30 GMT <p>Une alarme se déclenche.<br>Dans l'heure qui suit, la station coloniale SCS-Pollux entière s'effondre, emportant deux cent mille vies dans la tombe<br>Une infestation destructrice, des rescapés terrifiés, une fuite sans fin et chaotique. Loan Dæron se retrouve plongé au coeur de cette apocalypse.<br>Il ne tardera pas à la comprendre, une force terrifiante s'est glissée parmi eux. Invisible, et pourtant sous leurs yeux.<br>À quel prix parviendront-ils à y survivre ? <p>----------------------------------- <p><i>La tombée de l'Aurore est le premier tome de la trilogie Spes-Nova.<br>Un épisode qui manipule soigneusement les codes du thriller pour propulser le lecteur dans un passionnant univers de science-fiction.</i>"
+      "description": "-----------------------------------<br><b>Thriller SF / Aventure</b><br>----------------------------------- <p>21 janvier 2228, calendrier terrestre. 19 h 30 GMT <p>Une alarme se déclenche.<br>Dans l'heure qui suit, la station coloniale SCS-Pollux entière s'effondre, emportant deux cent mille vies dans la tombe<br>Une infestation destructrice, des rescapés terrifiés, une fuite sans fin et chaotique. Loan Dæron se retrouve plongé au coeur de cette apocalypse.<br>Il ne tardera pas à la comprendre, une force terrifiante s'est glissée parmi eux. Invisible, et pourtant sous leurs yeux.<br>À quel prix parviendront-ils à y survivre ? <p>----------------------------------- <p><i>La tombée de l'Aurore est le premier tome de la trilogie Spes-Nova.<br>Un épisode qui manipule soigneusement les codes du thriller pour propulser le lecteur dans un passionnant univers de science-fiction.</i>",
+      "rating": 5,
+      "endDate": "2026-08-05",
+      "comment": "Un roman de SF qu'on ne repose pas. Barbati fait tenir ensemble le space opera, le thriller spatial, une vraie dose d'action et un fond d'horreur assumé, et le mélange tient debout au lieu de partir dans tous les sens. La filiation avec Alien est évidente, mais elle sert de point de départ plutôt que de modèle à recopier. Le découpage en chapitres courts, qui passent sans cesse d'un personnage à l'autre, entretient une tension qui ne retombe jamais : les rebondissements s'enchaînent à un point où décrocher devient impossible. Les personnages sont attachants, le lore est solide, et le world building assez précis pour qu'on croie à cet univers plutôt que de le subir. C'est le genre de livre où on se dit qu'on lit encore une page, et où on en lit dix. Le tout en auto-édition, ce qui rend la maîtrise de l'ensemble d'autant plus remarquable. J'ai enchaîné sur le tome 2 sans marquer la moindre pause."
     },
     {
       "id": "f8130d44-3c9d-442d-9bf8-96b8c888d704",
@@ -2638,7 +2641,8 @@
         "Sami Bernabeu"
       ],
       "imageUrl": "",
-      "description": "Quand la science crée un monstre, qui peut l'arrêter ? Soumi, onze ans, n'aurait jamais dû épier le laboratoire NeuroGen. Mais la curiosité est plus forte que la prudence, et ce qu'il découvre derrière cette grille de ventilation va changer Lyon à jamais. Dans un bocal, une masse organique attend. Une expérience qui ne devrait pas exister. Et quand l'orage éclate, elle s'éveille. Krott Topus est né. Une créature qui dévore la foudre. Des ..."
+      "description": "Quand la science crée un monstre, qui peut l'arrêter ? Soumi, onze ans, n'aurait jamais dû épier le laboratoire NeuroGen. Mais la curiosité est plus forte que la prudence, et ce qu'il découvre derrière cette grille de ventilation va changer Lyon à jamais. Dans un bocal, une masse organique attend. Une expérience qui ne devrait pas exister. Et quand l'orage éclate, elle s'éveille. Krott Topus est né. Une créature qui dévore la foudre. Des ...",
+      "endDate": "2025-11-07"
     },
     {
       "id": "5443786e-75dc-4008-96ab-072452155e09",
@@ -2786,12 +2790,12 @@
       "id": "b96aad3a-ed69-496b-a60c-9f32ba0c20a3",
       "googleBooksId": "vFuktopfbhAC",
       "babelioBookId": "19765",
-      "status": "reading",
+      "status": "finished",
       "genres": [
         "sci-fi",
         "post-apo"
       ],
-      "rating": null,
+      "rating": 4,
       "abandoned": false,
       "favorite": false,
       "title": "Un cantique pour Leibowitz",
@@ -2800,7 +2804,44 @@
       ],
       "imageUrl": "http://books.google.com/books/content?id=vFuktopfbhAC&printsec=frontcover&img=1&zoom=1&edge=curl&imgtk=AFLRE70i_HsR7kMwxisaryANdgnjKEd04jO-PWzbn4HO7H-MSA6-lH_gOBOnMKwvfo9icAL7vv5DKV37egbOgYqHQlcQOHpy7KXM8xjv5VrpuYPNG45lTchc153grXO8s-BKmm1YJs9c&source=gbs_api",
       "description": "Dans le désert de l’Utah, parmi les vestiges d’une civilisation disparue, frère Francis de l’ordre albertien de Leibowitz a fait une miraculeuse découverte : d’inestimables reliques du martyr Isaac Leibowitz lui-même, qui jadis avait organisé la sauvegarde des dernières miettes du savoir balayé par le Grand Déluge de Flammes. C’est une lueur d’espoir en cet âge de ténèbres et d'ignorance, le signe tant attendu d’une nouvelle Renaissance. Mais l’humanité a-t-elle tiré les leçons d’un cataclysme qui l’a laissée exsangue, défigurée par le feu nucléaire? Saura-t-elle enfin se préserver des apprentis sorciers? Car l’Histoire, bientôt, menace de se répéter... Entre Le nom de la rose d’Umberto Eco et Docteur Folamour de Stanley Kubrick, une chronique rageuse et sarcastique de la folie humaine.",
-      "progress": 20
+      "endDate": "2026-07-31",
+      "comment": "Près de deux millénaires d'histoire, et une boucle qui se referme. Une humanité qui perd tout, redécouvre patiemment la science, et reproduit inlassablement les mêmes erreurs. Le cycle finit par ressembler au seul mouvement dont elle soit capable. Tout cela tient du conte quasi philosophique, sans jamais devenir aride pour autant : la lecture reste agréable, et souvent franchement poétique. Le plus troublant reste l'actualité intacte d'un texte écrit dans les années 50."
+    },
+    {
+      "id": "0f3b682f-b45c-4312-94e3-ab8e39afedd0",
+      "googleBooksId": "YNqczwEACAAJ",
+      "babelioBookId": "1486526",
+      "status": "reading",
+      "genres": [
+        "sci-fi",
+        "roman"
+      ],
+      "abandoned": false,
+      "favorite": false,
+      "title": "Spes-Nova, tome 2 : La lune de cendres",
+      "authors": [
+        "Elie Barbati"
+      ],
+      "imageUrl": "http://books.google.com/books/content?id=YNqczwEACAAJ&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE72BF1N3CSxhs0rhBforQPnoBS8K5k3S8ZPFo3meS5K-i25ayrtx-ei7JNAL1bfaNbFWkoEGzhq5DhRLlGB-OxJ2jLZnZO2OcgqvhwacutkNPucFE3_poql6FcKJxsYBvHLutMe7&source=gbs_api",
+      "description": "-----------------------------------<br><b>THRILLER SF / AVENTURE</b><br>----------------------------------- <p>Sol 0, calendrier novéen. 17 h 30, heure locale <p>Le programme de colonisation s'est effondré. <p>Et pourtant, éparpillés à la surface novéenne, les survivants constatent que leur cauchemar n'est pas terminé. <p>Pièges mortels, prédateurs génocatalysés, forêts empoisonnées... Spes-Nova n'est pas un monde hospitalier. C'est un enfer déguisé. <p>Le rassemblement commence à peine qu'une mystérieuse malédiction frappe la lune de la géante gazeuse. Une Terre Grise, morte, qui semble asphyxier le monde. <p>En fin de compte, les Lostseekers ne sont peut-être pas le plus grand danger. <p>----------------------------------- <p><i>Le deuxième tome de la trilogie SPES-NOVA<br>Cet univers inconnu, passionnant, et monstrueusement hostile...</i> <p>-----------------------------------<br><b>"
+    },
+    {
+      "id": "fb7fe194-2ae9-4d42-9547-d337c32d655c",
+      "googleBooksId": "VOBW0AEACAAJ",
+      "babelioBookId": "1578646",
+      "status": "to-read",
+      "genres": [
+        "sci-fi",
+        "roman"
+      ],
+      "abandoned": false,
+      "favorite": false,
+      "title": "Spes-Nova, tome 3 : L'œil du cyclone",
+      "authors": [
+        "Elie Barbati"
+      ],
+      "imageUrl": "http://books.google.com/books/content?id=VOBW0AEACAAJ&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE71oe0SVbHtWa1iwhIvf3gXHMdOKvrAtolJQ3cZ4nro7USdlzpHQrRaRgrQJ58DqBUt9i2UpvI6IGD3jiQjjix8nKC-B3qkuv0ZCUHXFkaqYW4YPqH1lUUTnUatMwV08qziBq5yL&source=gbs_api",
+      "description": "-----------------------------------<br><b>THRILLER SF / AVENTURE</b><br>----------------------------------- <p>Lorsque le temps cesse d'être linéaire, l'impossible peut se produire. <p>Delvan Arrisson n'a d'autre choix que de le croire quand l'un des désormais célèbres survivants de Pollux revient d'un monde aussi étrange qu'irréel avec le plus inquiétant des messages. <p>Quelque part, à la surface novéenne, une anomalie s'est formée. Ses effets doivent à tout prix être contrôlés. <p>Mais les colons n'ont aucune idée de la menace à laquelle ils sont confrontés. L'oeil du cyclone est plus dangereux qu'ils ne peuvent l'imaginer. Le temps et l'espace eux-mêmes pourraient s'y effondrer. <p>----------------------------------- <p><i>L'épisode final de la trilogie SPES-NOVA<br>Un récit au rythme toujours plus effréné<br>qui embarque le lecteur vers la conclusion d'une aventure spatiale intense</i> <p>-----------------------------------<br><b>"
     }
   ]
 }

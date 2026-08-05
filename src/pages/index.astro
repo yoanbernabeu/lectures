@@ -7,17 +7,25 @@ import type { Book } from '../types/book';
 
 const books = booksData.books as Book[];
 
-// Tri déterministe : en lecture d'abord, puis terminés par date desc, puis à lire
-const statusOrder: Record<string, number> = { reading: 0, finished: 1, 'to-read': 2 };
+// Tri déterministe : en lecture, puis les terminés datés (fin la plus récente en tête),
+// puis les terminés sans date de fin, puis la pile à lire. Les deux derniers groupes
+// suivent l'ordre d'ajout inverse — la position dans books.json, derniers arrivés en tête.
+const addedOrder = new Map(books.map((book, i) => [book, i]));
+const group = (book: Book) => {
+  if (book.status === 'reading') return 0;
+  if (book.status === 'finished') return book.endDate ? 1 : 2;
+  return 3;
+};
 const sorted = [...books].sort((a, b) => {
-  const diff = (statusOrder[a.status] ?? 3) - (statusOrder[b.status] ?? 3);
+  const diff = group(a) - group(b);
   if (diff !== 0) return diff;
-  if (a.status === 'finished' && b.status === 'finished') {
-    const da = a.endDate ? new Date(a.endDate).getTime() : 0;
-    const db = b.endDate ? new Date(b.endDate).getTime() : 0;
-    return db - da;
+  if (group(a) === 1) {
+    return new Date(b.endDate!).getTime() - new Date(a.endDate!).getTime();
   }
-  return a.title.localeCompare(b.title, 'fr');
+  if (group(a) === 0) {
+    return a.title.localeCompare(b.title, 'fr');
+  }
+  return addedOrder.get(b)! - addedOrder.get(a)!;
 });
 
 const stats = {
