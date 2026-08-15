@@ -1,7 +1,7 @@
 {
   "book/atmosphere.png": "bc44e235194d1f41",
   "book/diaspora.png": "504c444e4b39396e",
-  "genre/post-apo.png": "80e96b541e19b04d",
+  "genre/post-apo.png": "7dd1bb84be3f2aa5",
   "book/une-priere-pour-les-cimes-timides.png": "7ae53dc1d0166d57",
   "book/1984.png": "2f5deebae8b868d9",
   "book/un-psaume-pour-les-recycles-sauvages.png": "220e9eeccb046039",
@@ -141,8 +141,8 @@
   "book/univers-metro-2033-tome-2-vers-les-tenebres.png": "4ee2a59e5c408ce0",
   "book/ou-repose-la-hache.png": "0bd274f920f3ca43",
   "book/un-cantique-pour-leibowitz.png": "b627f6906959f9dd",
-  "genre/sci-fi.png": "e39bea92d3ac12b0",
-  "genre/roman.png": "cfb442610c4eeef3",
+  "genre/sci-fi.png": "2c659d8a0b97b960",
+  "genre/roman.png": "186af8f1f59473a8",
   "genre/classique.png": "d9c1d83079c20f59",
   "genre/dystopie.png": "64faa45f4402927a",
   "genre/essai.png": "107e8ddbf732fbf4",
@@ -160,10 +160,12 @@
   "genre/tech.png": "1e1804601c1108b4",
   "genre/cyberpunk.png": "379c023e29900814",
   "genre/biopunk.png": "203274c230d19b4b",
-  "stats.png": "1870ebbab64a237f",
+  "stats.png": "06833428bbb2c33c",
   "auteurs.png": "425fbf1f81b4291e",
   "genres.png": "a8054216e11d53ef",
-  "editeurs.png": "7635dcab957e54aa",
+  "editeurs.png": "a3043f068bd5d908",
   "book/spes-nova-tome-2-la-lune-de-cendres.png": "3a0a9f20e2f7021b",
-  "book/spes-nova-tome-3-l-il-du-cyclone.png": "b51b4963fc30304b"
+  "book/spes-nova-tome-3-l-il-du-cyclone.png": "b51b4963fc30304b",
+  "book/antelucem-tome-1-les-fantomes-d-europa.png": "bf1829f041726dd8",
+  "book/antelucem-tome-2-la-symphonie-des-ombres.png": "cd8f8a0b7e8d3223"
 }

@@ -3003,6 +3003,38 @@
       },
       "fetchedAt": "2026-08-05T07:39:49.763Z",
       "source": "google"
+    },
+    "local:babelio:1892050": {
+      "data": {
+        "title": "Antelucem, tome 2 : La symphonie des ombres",
+        "authors": [
+          "Elie Barbati"
+        ],
+        "description": "Réfugiée dans les profondeurs d'Antelucem, en quête de vérité... Lyra voit son rêve de liberté s'effondrer. Désormais, une seule volonté l’anime : secourir l’équipage du Raven et lever le voile sur le mystère qui entoure son père. Mais le temps presse. Affaiblie, traquée, l'ancienne chasseuse de primes se prépare à affronter la plus périlleuse de toutes ses opérations. Et certainement la dernière. Bien loin de là, lancé dans l’imm...",
+        "publisher": "Auto édition",
+        "publishedDate": null,
+        "pageCount": 637,
+        "isbn": null,
+        "imageLinks": {}
+      },
+      "fetchedAt": "2026-08-15T13:32:56.311Z",
+      "source": "babelio"
+    },
+    "local:babelio:1765696": {
+      "data": {
+        "title": "Antelucem, tome 1 : Les fantômes d'Europa",
+        "authors": [
+          "Elie Barbati"
+        ],
+        "description": "La Terre est entrée dans l'Ère des cités-dômes. Arrivée il y a 7 ans dans l'une de ces villes pleines d'espoir, Lyra Eberly survit aujourd'hui en chassant les primes dans les profondeurs d'Antelucem, une cité-état autonome dont 80 % de la superficie est souterraine. Mais à mesure que Lyra remplit ses contrats, économisant pour ses rêves de quitter un jour la Terre, elle découvre une violence inédite, un mal mystérieux qui s'enracine dans les entraill...",
+        "publisher": null,
+        "publishedDate": null,
+        "pageCount": 429,
+        "isbn": null,
+        "imageLinks": {}
+      },
+      "fetchedAt": "2026-08-15T13:32:56.551Z",
+      "source": "babelio"
     }
   }
 }
