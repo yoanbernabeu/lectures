@@ -2811,7 +2811,7 @@
       "id": "0f3b682f-b45c-4312-94e3-ab8e39afedd0",
       "googleBooksId": "YNqczwEACAAJ",
       "babelioBookId": "1486526",
-      "status": "reading",
+      "status": "finished",
       "genres": [
         "sci-fi",
         "roman"
@@ -2823,13 +2823,17 @@
         "Elie Barbati"
       ],
       "imageUrl": "http://books.google.com/books/content?id=YNqczwEACAAJ&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE72BF1N3CSxhs0rhBforQPnoBS8K5k3S8ZPFo3meS5K-i25ayrtx-ei7JNAL1bfaNbFWkoEGzhq5DhRLlGB-OxJ2jLZnZO2OcgqvhwacutkNPucFE3_poql6FcKJxsYBvHLutMe7&source=gbs_api",
-      "description": "-----------------------------------<br><b>THRILLER SF / AVENTURE</b><br>----------------------------------- <p>Sol 0, calendrier novéen. 17 h 30, heure locale <p>Le programme de colonisation s'est effondré. <p>Et pourtant, éparpillés à la surface novéenne, les survivants constatent que leur cauchemar n'est pas terminé. <p>Pièges mortels, prédateurs génocatalysés, forêts empoisonnées... Spes-Nova n'est pas un monde hospitalier. C'est un enfer déguisé. <p>Le rassemblement commence à peine qu'une mystérieuse malédiction frappe la lune de la géante gazeuse. Une Terre Grise, morte, qui semble asphyxier le monde. <p>En fin de compte, les Lostseekers ne sont peut-être pas le plus grand danger. <p>----------------------------------- <p><i>Le deuxième tome de la trilogie SPES-NOVA<br>Cet univers inconnu, passionnant, et monstrueusement hostile...</i> <p>-----------------------------------<br><b>"
+      "description": "-----------------------------------<br><b>THRILLER SF / AVENTURE</b><br>----------------------------------- <p>Sol 0, calendrier novéen. 17 h 30, heure locale <p>Le programme de colonisation s'est effondré. <p>Et pourtant, éparpillés à la surface novéenne, les survivants constatent que leur cauchemar n'est pas terminé. <p>Pièges mortels, prédateurs génocatalysés, forêts empoisonnées... Spes-Nova n'est pas un monde hospitalier. C'est un enfer déguisé. <p>Le rassemblement commence à peine qu'une mystérieuse malédiction frappe la lune de la géante gazeuse. Une Terre Grise, morte, qui semble asphyxier le monde. <p>En fin de compte, les Lostseekers ne sont peut-être pas le plus grand danger. <p>----------------------------------- <p><i>Le deuxième tome de la trilogie SPES-NOVA<br>Cet univers inconnu, passionnant, et monstrueusement hostile...</i> <p>-----------------------------------<br><b>",
+      "rating": 5,
+      "endDate": "2026-08-10",
+      "progress": null,
+      "comment": "Un tome 2 qui prend le temps, et ça lui va très bien. On explore enfin la planète, les paysages, les animaux, et cette découverte est un vrai plaisir. Les personnages aussi gagnent en profondeur, on les découvre bien mieux que dans le premier tome. Ça n'enlève rien au rythme : les rebondissements restent très nombreux, et je ne me suis pas ennuyé une seule seconde. À peine la dernière page tournée, j'enchaînais sur le tome 3. Sans hésitation, ma meilleure lecture de l'année."
     },
     {
       "id": "fb7fe194-2ae9-4d42-9547-d337c32d655c",
       "googleBooksId": "VOBW0AEACAAJ",
       "babelioBookId": "1578646",
-      "status": "to-read",
+      "status": "finished",
       "genres": [
         "sci-fi",
         "roman"
@@ -2841,7 +2845,11 @@
         "Elie Barbati"
       ],
       "imageUrl": "http://books.google.com/books/content?id=VOBW0AEACAAJ&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE71oe0SVbHtWa1iwhIvf3gXHMdOKvrAtolJQ3cZ4nro7USdlzpHQrRaRgrQJ58DqBUt9i2UpvI6IGD3jiQjjix8nKC-B3qkuv0ZCUHXFkaqYW4YPqH1lUUTnUatMwV08qziBq5yL&source=gbs_api",
-      "description": "-----------------------------------<br><b>THRILLER SF / AVENTURE</b><br>----------------------------------- <p>Lorsque le temps cesse d'être linéaire, l'impossible peut se produire. <p>Delvan Arrisson n'a d'autre choix que de le croire quand l'un des désormais célèbres survivants de Pollux revient d'un monde aussi étrange qu'irréel avec le plus inquiétant des messages. <p>Quelque part, à la surface novéenne, une anomalie s'est formée. Ses effets doivent à tout prix être contrôlés. <p>Mais les colons n'ont aucune idée de la menace à laquelle ils sont confrontés. L'oeil du cyclone est plus dangereux qu'ils ne peuvent l'imaginer. Le temps et l'espace eux-mêmes pourraient s'y effondrer. <p>----------------------------------- <p><i>L'épisode final de la trilogie SPES-NOVA<br>Un récit au rythme toujours plus effréné<br>qui embarque le lecteur vers la conclusion d'une aventure spatiale intense</i> <p>-----------------------------------<br><b>"
+      "description": "-----------------------------------<br><b>THRILLER SF / AVENTURE</b><br>----------------------------------- <p>Lorsque le temps cesse d'être linéaire, l'impossible peut se produire. <p>Delvan Arrisson n'a d'autre choix que de le croire quand l'un des désormais célèbres survivants de Pollux revient d'un monde aussi étrange qu'irréel avec le plus inquiétant des messages. <p>Quelque part, à la surface novéenne, une anomalie s'est formée. Ses effets doivent à tout prix être contrôlés. <p>Mais les colons n'ont aucune idée de la menace à laquelle ils sont confrontés. L'oeil du cyclone est plus dangereux qu'ils ne peuvent l'imaginer. Le temps et l'espace eux-mêmes pourraient s'y effondrer. <p>----------------------------------- <p><i>L'épisode final de la trilogie SPES-NOVA<br>Un récit au rythme toujours plus effréné<br>qui embarque le lecteur vers la conclusion d'une aventure spatiale intense</i> <p>-----------------------------------<br><b>",
+      "rating": 5,
+      "endDate": "2026-08-15",
+      "progress": null,
+      "comment": "On ne quitte pas Spes-Nova indemne. Quelle aventure : la surface de la planète, le cyclone, le temps, l'espace, ce dernier tome va chercher très loin, et la fin est géniale, elle boucle la boucle avec un vrai brio. Je referme la trilogie complètement désorienté, vide, et triste de laisser des personnages auxquels on s'attache pendant trois tomes entiers. J'ai déjà hâte d'en oublier les détails pour pouvoir la relire. Et je vais en parler à tout le monde, quitte à être insistant : j'ai besoin d'en parler."
     }
   ]
 }
