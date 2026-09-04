@@ -2855,14 +2855,14 @@
       "id": "5ec68743-f88a-4e3b-b2a4-4e06dfaa887a",
       "googleBooksId": "local:babelio:1765696",
       "babelioBookId": "1765696",
-      "status": "reading",
+      "status": "finished",
       "genres": [
         "roman",
         "sci-fi",
         "post-apo"
       ],
-      "rating": null,
-      "comment": null,
+      "rating": 5,
+      "comment": "Super ambiance, c'est vraiment ce qui m'a marqué. Ça mélange du post-apo, un côté cyberpunk avec les cités-dômes, et de la vraie SF spatiale, et les trois cohabitent très bien. Il y a aussi une touche d'horreur, bien présente par moments, qui fait monter la tension. Certaines scènes ne sont clairement pas là pour faire joli. L'univers est solide, on y croit tout de suite, rien ne sonne faux. Ça se lit vite, j'ai eu du mal à le lâcher. Et j'ai enchaîné sur le tome 2 dans la foulée, ça résume assez bien ce que j'en pense.",
       "abandoned": false,
       "favorite": false,
       "title": "Antelucem, tome 1 : Les fantômes d'Europa",
@@ -2870,13 +2870,14 @@
         "Elie Barbati"
       ],
       "imageUrl": "https://m.media-amazon.com/images/I/41zeCfYFh2L._SX500_.jpg",
-      "description": "La Terre est entrée dans l'Ère des cités-dômes.<br /><br />Arrivée il y a 7 ans dans l'une de ces villes pleines d'espoir, Lyra Eberly survit aujourd'hui en chassant les primes dans les profondeurs d'Antelucem, une cité-état autonome dont 80 % de la superficie est souterraine. Mais à mesure que Lyra remplit ses contrats, économisant pour ses rêves de quitter un jour la Terre, elle découvre une violence inédite, un mal mystérieux qui s'enracine dans les entrailles de la cité-dôme.<br /><br />À 600 millions de kilomètres de là, sur une station spatiale pénitentiaire...<br />Un détenu se voit proposer un marché par une mégacorporation richissime : sa libération, s'il accepte de participer à une mission sur Europa, une lune de Jupiter, où une installation d'études subit un étrange incident. Quelque chose de terrible semble s'être introduit dans ce complexe sous-marin niché à 72 km sous l'épaisse surface de la lune glaciaire.<br />Aucun lien ne semble unir cet évènement aux nouvelles violences d'Antelucem.<br />Et pourtant..."
+      "description": "La Terre est entrée dans l'Ère des cités-dômes.<br /><br />Arrivée il y a 7 ans dans l'une de ces villes pleines d'espoir, Lyra Eberly survit aujourd'hui en chassant les primes dans les profondeurs d'Antelucem, une cité-état autonome dont 80 % de la superficie est souterraine. Mais à mesure que Lyra remplit ses contrats, économisant pour ses rêves de quitter un jour la Terre, elle découvre une violence inédite, un mal mystérieux qui s'enracine dans les entrailles de la cité-dôme.<br /><br />À 600 millions de kilomètres de là, sur une station spatiale pénitentiaire...<br />Un détenu se voit proposer un marché par une mégacorporation richissime : sa libération, s'il accepte de participer à une mission sur Europa, une lune de Jupiter, où une installation d'études subit un étrange incident. Quelque chose de terrible semble s'être introduit dans ce complexe sous-marin niché à 72 km sous l'épaisse surface de la lune glaciaire.<br />Aucun lien ne semble unir cet évènement aux nouvelles violences d'Antelucem.<br />Et pourtant...",
+      "endDate": "2026-09-03"
     },
     {
       "id": "e88dd22f-8b0e-4bda-9973-9cc14061950f",
       "googleBooksId": "local:babelio:1892050",
       "babelioBookId": "1892050",
-      "status": "to-read",
+      "status": "reading",
       "genres": [
         "roman",
         "sci-fi",
