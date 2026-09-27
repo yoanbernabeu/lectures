@@ -2877,14 +2877,14 @@
       "id": "e88dd22f-8b0e-4bda-9973-9cc14061950f",
       "googleBooksId": "local:babelio:1892050",
       "babelioBookId": "1892050",
-      "status": "reading",
+      "status": "finished",
       "genres": [
         "roman",
         "sci-fi",
         "post-apo"
       ],
-      "rating": null,
-      "comment": null,
+      "rating": 4,
+      "comment": "La suite haletante de cette folle histoire. Le récit avance sur deux fronts : Lyra, traquée et affaiblie dans les profondeurs d'Antelucem, qui prépare ce qui ressemble à sa dernière opération, et Asher, prisonnier du Charon's Omen lancé à pleine vitesse vers la Terre. Les allers-retours entre les deux entretiennent la tension, et on sent peu à peu les deux fils se rapprocher. La menace change aussi d'échelle, avec cette conscience maléfique qui semble se réveiller et qui redonne de la place au côté horreur déjà présent dans le premier tome. Le mystère autour du père de Lyra ajoute encore une couche à l'intrigue. Seul petit regret, un soupçon de lassitude sur la fin, mais j'avais enchaîné cinq livres du même auteur d'affilée.",
       "abandoned": false,
       "favorite": false,
       "title": "Antelucem, tome 2 : La symphonie des ombres",
@@ -2892,7 +2892,9 @@
         "Elie Barbati"
       ],
       "imageUrl": "https://www.babelio.com/couv/CVT_Antelucem-Tome-2--La-symphonie-des-ombres_5256.jpg",
-      "description": "Réfugiée dans les profondeurs d'Antelucem, en quête de vérité...<br />Lyra voit son rêve de liberté s'effondrer. Désormais, une seule volonté l’anime : secourir l’équipage du Raven et lever le voile sur le mystère qui entoure<br />son père. Mais le temps presse. Affaiblie, traquée, l'ancienne chasseuse de primes se prépare à affronter la plus périlleuse de toutes ses opérations.<br />Et certainement la dernière.<br />Bien loin de là, lancé dans l’immensité du vide...<br />Le Charon's Omen fonce désormais à pleine vitesse vers la Terre. À son bord, Asher travaille sans relâche à l'élaboration d'un plan d'évasion. Il sait que le plus difficile reste à venir, mais il ignore qu’il ne s'agira peut-être pas d'échapper aux griffes de Synapse. La menace qui pèse sur lui et ses codétenus pourrait être d'une toute autre nature... et se trouver à bord.<br />Deux destins, rattrapés par une seule et même réalité.<br />Une conscience maléfique qui semble se réveiller."
+      "description": "Réfugiée dans les profondeurs d'Antelucem, en quête de vérité...<br />Lyra voit son rêve de liberté s'effondrer. Désormais, une seule volonté l’anime : secourir l’équipage du Raven et lever le voile sur le mystère qui entoure<br />son père. Mais le temps presse. Affaiblie, traquée, l'ancienne chasseuse de primes se prépare à affronter la plus périlleuse de toutes ses opérations.<br />Et certainement la dernière.<br />Bien loin de là, lancé dans l’immensité du vide...<br />Le Charon's Omen fonce désormais à pleine vitesse vers la Terre. À son bord, Asher travaille sans relâche à l'élaboration d'un plan d'évasion. Il sait que le plus difficile reste à venir, mais il ignore qu’il ne s'agira peut-être pas d'échapper aux griffes de Synapse. La menace qui pèse sur lui et ses codétenus pourrait être d'une toute autre nature... et se trouver à bord.<br />Deux destins, rattrapés par une seule et même réalité.<br />Une conscience maléfique qui semble se réveiller.",
+      "endDate": "2026-09-27",
+      "progress": null
     }
   ]
 }
