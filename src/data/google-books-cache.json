@@ -3035,6 +3035,29 @@
       },
       "fetchedAt": "2026-08-15T13:32:56.551Z",
       "source": "babelio"
+    },
+    "eivIEQAAQBAJ": {
+      "data": {
+        "title": "Passer la Brume",
+        "authors": [
+          "Julia Colin"
+        ],
+        "description": "Vair a toujours vécu dans la montagne, elle est habituée à survivre. Chaque jour, la jeune femme s’aventure sur les sentiers périlleux et sert de guide aux personnes qui cherchent à regagner les plaines pour échapper à la Brume.Un jour, alors qu’elle s’apprête à accompagner un nouveau groupe de réfugiés, elle aperçoit un feu de camp au loin. Elle seule vit dans les environs. Elle seule sait comment fausser compagnie à la Brume. Vair se retrouve face à un dangereux dilemme : doit-elle prendre le risque d’aller voir qui est ce mystérieux survivant ?",
+        "publisher": "Aux Forges de Vulcain",
+        "publishedDate": "2026-04-03T00:00:00+02:00",
+        "pageCount": 315,
+        "isbn": "9782373053753",
+        "imageLinks": {
+          "smallThumbnail": "https://books.google.com/books/publisher/content?id=eivIEQAAQBAJ&printsec=frontcover&img=1&zoom=3&edge=curl&imgtk=AFLRE71sNnuMX9eooeC8s4xSna4HdR5CJnX2SVKbbXoR619iAJ5KQ77KVx_CqgNZolsAclBXe_hD8WB1pQL7AeAQGkPPts2R-OMsSeVVRA07WLBXXvIlefLFnPdntmEB6WfGfzgFLfS4&source=gbs_api",
+          "thumbnail": "https://books.google.com/books/publisher/content?id=eivIEQAAQBAJ&printsec=frontcover&img=1&zoom=3&edge=curl&imgtk=AFLRE72PmypARst4ebdzumKrvIfhYW2rEWmyp0Mn0mEl0QKfmfGZ3dsQ2Biw-RQRs9zMjN2xhvV7F7A7qJd2g8MrKjrkUiVEXX97H45p0zzlq7bJ2pt1pESqh26x3McHCUHZssvFeBJL&source=gbs_api",
+          "small": "https://books.google.com/books/publisher/content?id=eivIEQAAQBAJ&printsec=frontcover&img=1&zoom=3&edge=curl&imgtk=AFLRE731eZ8LHDlYVbrBOApRbN6_AoNzTPz6Kbn-cVGRKIQHZWAwjwppsBLRUhGr_D6Lg4ZLXYwhbSIA20xyuxn8DsmAaAyfX0h6BUaJ_kNJUKCPrjIBt2IWPVDJdKl-6485aVuyg9yf&source=gbs_api",
+          "medium": "https://books.google.com/books/publisher/content?id=eivIEQAAQBAJ&printsec=frontcover&img=1&zoom=3&edge=curl&imgtk=AFLRE73djODmwO8WC4N-3G7ZkGmUOhhDhKjcOYF9CmTbxhatD42cfxKueGNzZfN_ofpRz_DYOp6Fvr2Xqzm3aD64yfZ4dUMpNsgwe3GIc1AUgkE_VjwWy3olNkdaYihJ_7fD-GnKAJyh&source=gbs_api",
+          "large": "https://books.google.com/books/publisher/content?id=eivIEQAAQBAJ&printsec=frontcover&img=1&zoom=3&edge=curl&imgtk=AFLRE73Ia2r30_IIOOjg1xNtILpwQlPMiyCUr1Eoibm0DkvWSYMKOEYp2IL6SiUZhEAomLiOP6Xq7T6oZg3S6VA9fTjaDbsqP9-Q1Lp1kIRBCqDwj5Nkqk4Rchsv4pLVQ8uYsphNEFS3&source=gbs_api",
+          "extraLarge": "https://books.google.com/books/publisher/content?id=eivIEQAAQBAJ&printsec=frontcover&img=1&zoom=3&edge=curl&imgtk=AFLRE70illWoYFwaPlbvKE8gszdtMrGnzYNveJEQ0eG4tjC70VTXzoiuArEwnDkJceqx04d25SZaPt2xCdWer4tfH5HezPvD1atRJowLZFGpyNSR6-r9EdwrfCNcsTCmlXPLJYya2Haa&source=gbs_api"
+        }
+      },
+      "fetchedAt": "2026-10-13T19:44:05.056Z",
+      "source": "google"
     }
   }
 }
