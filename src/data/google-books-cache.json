@@ -3104,6 +3104,22 @@
       },
       "fetchedAt": "2026-10-27T11:35:38.830Z",
       "source": "google"
+    },
+    "local:babelio:2086579": {
+      "data": {
+        "title": "L'Avenir en commun",
+        "authors": [
+          "Jean-Luc Mélenchon"
+        ],
+        "description": "Ce livre-programme a été écrit avec un objectif précis et global : répondre, pour le peuple de France, à la crise de la civilisation humaine ouverte par le changement climatique et le retour de la guerre généralisée. Il dessine ainsi en six parties les contours des grandes bifurcations écologique, économique, sociale, scientifique, démocratique et diplomatique qu’exige notre temps. Il présente les mesures concrètes que Jean-Luc Mélenchon et les futur...",
+        "publisher": "La Dispute",
+        "publishedDate": null,
+        "pageCount": 211,
+        "isbn": null,
+        "imageLinks": {}
+      },
+      "fetchedAt": "2026-12-12T14:30:18.067Z",
+      "source": "babelio"
     }
   }
 }

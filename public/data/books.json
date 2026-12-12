@@ -2999,6 +2999,26 @@
       ],
       "imageUrl": "http://books.google.com/books/publisher/content?id=1QzsEQAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&imgtk=AFLRE70pCQ3NlNp0vGvPtViovQSKMXTDLaX_CKcD6gvE3sAWhktX-MRi6yCV9zzG4JWouDlA3HOYPxAdvunenvbys43nRp0yfGNQWBTzncJfWc_tm_iuj4NxXfH8W7Znllk2pjA1UYWV&source=gbs_api",
       "description": "<p>Cora et Signy habitent sur Cypsela, où elles vivent au grand air et apprécient la fraîcheur des soirées de printemps – la végétation y est luxuriante, la vie bourdonne. Le couple cultive autour de son foyer, répare ce qui peut l’être et partage avec sa communauté le souvenir doux-amer de Fortune.<br><br>Cora et Signy vivent sur Fortune, protégées de sa nature volcanique par des dômes artificiels. Signy y tient une boutique de plantes d’intérieur où elle produit illégalement des molécules rares et chères, indispensables à la survie des quelques personnes qui savent où la trouver.<br><br>Cora est une navigatrice, connectée par l’esprit à un rorqual interstellaire, Colibri. Grâce à leur lien, Fortune est ravitaillée en matières premières. Une mission passionnante, unique, mais dangereuse pour la santé humaine : la perception que Cora a du réel est perturbée par leur lien télépathique. Rapidement, Cora écoute la rumeur : une botaniste serait capable de l’aider.<br>Elles se reverront pour élaborer ce délicat traitement, et c’est dans l’entremêlement de leurs doutes comme de leurs habitudes que s’enracinera leur amour.<br><br>Le vertige de ce récit, qui avance en deux temporalités croisées, grandit au fur et à mesure de la lecture. Becky Chambers y trace avec brio les voies de Signy, Cora et Colibri, des plus douces aux plus tragiques.<br></p>"
+    },
+    {
+      "id": "1de45983-ffad-40ae-9b2f-dd299a74711d",
+      "googleBooksId": "local:babelio:2086579",
+      "babelioBookId": "2086579",
+      "status": "finished",
+      "genres": [
+        "essai"
+      ],
+      "endDate": "2026-12-12",
+      "rating": 5,
+      "comment": null,
+      "abandoned": false,
+      "favorite": false,
+      "title": "L'Avenir en commun",
+      "authors": [
+        "Jean-Luc Mélenchon"
+      ],
+      "imageUrl": "https://covers.openlibrary.org/b/id/15767633-L.jpg",
+      "description": "Ce livre-programme a été écrit avec un objectif précis et global : répondre, pour le peuple de France, à la crise de la civilisation humaine ouverte par le changement climatique et le retour de la guerre généralisée. Il dessine ainsi en six parties les contours des grandes bifurcations écologique, économique, sociale, scientifique, démocratique et diplomatique qu’exige notre temps. Il présente les mesures concrètes que Jean-Luc Mélenchon et les futur..."
     }
   ]
 }
