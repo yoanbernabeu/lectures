@@ -61,6 +61,11 @@ const ratingStars = typeof book.rating === 'number' ? Math.max(0, Math.min(5, bo
 const volume = seriesOf(book);
 const series = seriesPageOf(book);
 
+// Dit d'emblée de qui viennent la note et la critique
+const byline = book.status === 'reading'
+  ? 'Yoan le lit en ce moment'
+  : `${book.abandoned ? 'Abandonné' : 'Lu'} par Yoan${book.endDate ? ` en ${formatDate(book.endDate, { month: 'long', year: 'numeric' })}` : ''}`;
+
 // Image OG dédiée (générée par npm run og:generate), sinon couverture distante
 const bookSlug = book.title ? slugify(book.title) : book.id;
 const ogImage = ogImageUrl(`book/${bookSlug}.png`);
@@ -136,7 +141,6 @@ const breadcrumbLd = {
               ))}
               {!book.authors?.length && 'Auteur inconnu'}
             </span>
-            <Stars rating={ratingStars} class="h-4 w-4" />
             {book.favorite && <span class="text-amber">Coup de cœur</span>}
           </p>
 
@@ -148,15 +152,19 @@ const breadcrumbLd = {
 
           {book.comment ? (
             <div class="mt-10 border-t border-ink-50/10 pt-8">
+              <h2 class="mb-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-[17px] text-ink-200">{byline} <Stars rating={ratingStars} class="h-4 w-4" /></h2>
               {verdict && <p class="verdict text-[28px] italic leading-[1.15] text-amber lg:text-[36px]">{verdict}</p>}
               {rest && <div class="review prose mt-5 whitespace-pre-line text-[19px] text-ink-100" set:html={rest} />}
             </div>
           ) : (
-            <p class="mt-7 text-lg text-ink-100">
+            <>
+            {ratingStars > 0 && <p class="mt-8 flex flex-wrap items-center gap-x-4 text-[17px] text-ink-200">{byline} <Stars rating={ratingStars} class="h-4 w-4" /></p>}
+            <p class:list={['text-lg text-ink-100', ratingStars > 0 ? 'mt-3' : 'mt-7']}>
               {book.status === 'to-read' && <>Pas encore lu, il attend dans ma <a href="/a-lire/" class="underline underline-offset-4">pile à lire</a>.</>}
               {book.status === 'reading' && `Lecture en cours${book.progress ? `, ${book.progress} %` : ''}.`}
-              {book.status === 'finished' && (book.abandoned ? 'Abandonné en route, sans critique.' : "Lu, mais je n'en ai pas écrit de critique.")}
+              {book.status === 'finished' && `${ratingStars > 0 ? '' : `${byline}. `}Je n'en ai pas écrit de critique.`}
             </p>
+            </>
           )}
         </div>
       </div>
