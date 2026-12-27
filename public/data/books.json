@@ -2962,14 +2962,14 @@
       "id": "12f1dea2-4232-4b8f-b8fe-9fd4b8641e6b",
       "googleBooksId": "mKcAEgAAQBAJ",
       "babelioBookId": "2040021",
-      "status": "reading",
+      "status": "finished",
       "genres": [
         "sci-fi",
         "roman"
       ],
       "startDate": "2026-10-26",
-      "rating": null,
-      "comment": null,
+      "rating": 5,
+      "comment": "Une belle surprise, plus sérieuse qu'elle n'en a l'air. Quatre robots rouvrent un restaurant de nouilles dans un San Francisco qui sort à peine de la guerre : l'idée est originale, et on s'attache vite à eux. J'y retrouve un peu du hopepunk à la Becky Chambers, celui qui fait du bien. Tout n'est pas rose pour autant : ces robots n'ont que la moitié des droits des humains, et une campagne de faux avis essaie de couler leur resto. On pense forcément à la façon dont on traite les minorités aujourd'hui. C'est court, ça se lit tout seul, et ça donne faim.",
       "abandoned": false,
       "favorite": false,
       "title": "Le Restaurant des robots rêveurs",
@@ -2977,7 +2977,8 @@
         "Annalee Newitz"
       ],
       "imageUrl": "http://books.google.com/books/publisher/content?id=mKcAEgAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&imgtk=AFLRE717N3fyq_fqwHWkGXJKeOeAL94O2ECRyyJe_n29bPpNTcxCI_8TqeB9qyJi4NXbjn8jXgu9uOXjmQFq_S43CJ1NyNKVrLXf8v_h7u4jlbEcOAxeDxC_ivnQlFvrpkDCHMbfPRue&source=gbs_api",
-      "description": "Dans un San Francisco en reconstruction, un groupe de robots oubliés se réveille, après un long sommeil, avec un rêve : ouvrir un restaurant de nouilles. Leur objectif : redonner vie à leur quartier. Mais quand le compte de leur établissement se retrouve noyé sous une pluie d’avis négatifs, l’existence de leur entreprise est menacée. Pour rester ouverts et faire face à un monde pas tout à fait pensé pour eux, ils devront en appeler à leurs amis, à leur communauté. Le coup de cœur de Olivier Librairie Grangier : C'est une science-fiction lumineuse mais pétrie de véritables enjeux (le contexte politique, la robophobie, ...). Car si les personnages, tous très attachants, sont nourris d'espoirs, ils n'en restent pas moins marqués par leurs traumatismes de guerre. Une très belle lecture ! Le coup de cœur de Marjolaine Librairie Chez Gustave : Dans une Californie en reconstruction après la guerre, quatre robots fraîchement émancipés décident de réaliser un rêve un peu fou : ouvrir leur propre restaurant de nouilles. Une SF lumineuse et réconfortante sur la liberté, les préjugés et la famille que l’on se choisit. Des robots, des nouilles et beaucoup d’humanité !"
+      "description": "Dans un San Francisco en reconstruction, un groupe de robots oubliés se réveille, après un long sommeil, avec un rêve : ouvrir un restaurant de nouilles. Leur objectif : redonner vie à leur quartier. Mais quand le compte de leur établissement se retrouve noyé sous une pluie d’avis négatifs, l’existence de leur entreprise est menacée. Pour rester ouverts et faire face à un monde pas tout à fait pensé pour eux, ils devront en appeler à leurs amis, à leur communauté. Le coup de cœur de Olivier Librairie Grangier : C'est une science-fiction lumineuse mais pétrie de véritables enjeux (le contexte politique, la robophobie, ...). Car si les personnages, tous très attachants, sont nourris d'espoirs, ils n'en restent pas moins marqués par leurs traumatismes de guerre. Une très belle lecture ! Le coup de cœur de Marjolaine Librairie Chez Gustave : Dans une Californie en reconstruction après la guerre, quatre robots fraîchement émancipés décident de réaliser un rêve un peu fou : ouvrir leur propre restaurant de nouilles. Une SF lumineuse et réconfortante sur la liberté, les préjugés et la famille que l’on se choisit. Des robots, des nouilles et beaucoup d’humanité !",
+      "endDate": "2026-12-27"
     },
     {
       "id": "f1d19635-e388-4e84-9c3f-4668fde1cd47",
