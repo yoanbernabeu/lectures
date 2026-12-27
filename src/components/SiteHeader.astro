@@ -5,9 +5,6 @@ const navItems = [
   { href: '/bibliotheque/', label: 'Bibliothèque', match: (p: string) => p.startsWith('/bibliotheque') },
   { href: '/a-lire/', label: 'À lire', match: (p: string) => p.startsWith('/a-lire') },
   { href: '/series/', label: 'Séries', match: (p: string) => p.startsWith('/serie') },
-  { href: '/auteurs/', label: 'Auteurs', match: (p: string) => p.startsWith('/auteur') },
-  { href: '/genres/', label: 'Genres', match: (p: string) => p.startsWith('/genre') },
-  { href: '/stats/', label: 'Stats', match: (p: string) => p.startsWith('/stats') },
 ];
 ---
 
@@ -29,13 +26,13 @@ const navItems = [
     <kbd class="hidden font-sans text-[13px] text-ink-300 lg:inline" data-search-shortcut>Ctrl K</kbd>
   </button>
 
-  <nav aria-label="Navigation principale" class="col-span-2 -mx-1 flex justify-between text-sm md:order-2 md:text-[15px] md:col-span-1 md:mx-0 md:justify-start md:gap-3 lg:gap-5">
+  <nav aria-label="Navigation principale" class="col-span-2 -mx-1 flex gap-5 text-[15px] md:order-2 md:col-span-1 md:mx-0 lg:gap-6">
     {navItems.map(({ href, label, match }) => (
       <a
         href={href}
         data-astro-prefetch="hover"
         aria-current={match(pathname) ? 'page' : undefined}
-        class="whitespace-nowrap px-0.5 py-1 md:px-1 text-ink-200 transition-colors hover:text-ink-50 aria-[current=page]:text-amber"
+        class="whitespace-nowrap px-1 py-1 text-ink-200 transition-colors hover:text-ink-50 aria-[current=page]:text-amber"
       >
         {label}
       </a>
