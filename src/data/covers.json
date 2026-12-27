@@ -1038,5 +1038,19 @@
   "width": 800,
   "height": 1281,
   "color": "#59211a"
+ },
+ "5d4079fc-44c3-4226-8b12-795e23e4bce2": {
+  "key": "6xsMEQAAQBAJ|9782383991878|http://books.google.com/books/publisher/content?id=6xsMEQAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&imgtk=AFLRE72ctEhZF51QsMN0WFeSkv1zVLpFEYpmNPeIlBDQc8YqomwnbjQUI36Iza5DxA8bTtZCSZU9-c8t7lAHn7i04QDWycZsQF_Xs6fZXpzFDTIIAu9LGgR2Oafbn6lZ44tRH8faKxx4&source=gbs_api",
+  "src": "https://books.google.com/books/publisher/content/images/frontcover/6xsMEQAAQBAJ?fife=w{w}",
+  "width": 800,
+  "height": 1253,
+  "color": "#004031"
+ },
+ "09151a11-8b54-4504-8583-a045903c5335": {
+  "key": "local:babelio:1508460|9782404080383|",
+  "src": "https://m.media-amazon.com/images/P/2404080385.01.MAIN._SCRM_SX{w}_.jpg",
+  "width": 800,
+  "height": 1200,
+  "color": "#452654"
  }
 }
