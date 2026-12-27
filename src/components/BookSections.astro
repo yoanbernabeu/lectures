@@ -1,0 +1,28 @@
+---
+/** Livres d'un auteur, d'un genre ou d'un éditeur : les lectures d'un côté, la pile à lire de l'autre. */
+import type { Book } from '../types/book';
+import { byRecency, isRead } from '../utils/books';
+import BookCard from './BookCard.astro';
+
+interface Props {
+  books: Book[];
+}
+const { books } = Astro.props;
+const read = books.filter(isRead).sort(byRecency);
+const toRead = books.filter(b => !isRead(b)).sort((a, b) => a.title.localeCompare(b.title, 'fr'));
+---
+
+{read.length > 0 && (
+  <section aria-label="Livres lus" class="book-grid">
+    {read.map((book, i) => <BookCard book={book} priority={i < 4} />)}
+  </section>
+)}
+
+{toRead.length > 0 && (
+  <section class:list={[read.length > 0 && 'mt-20 border-t border-ink-600 pt-10']}>
+    <h2 class="mb-8 font-display text-2xl text-ink-50">Dans la pile à lire</h2>
+    <div class="book-grid">
+      {toRead.map(book => <BookCard book={book} />)}
+    </div>
+  </section>
+)}

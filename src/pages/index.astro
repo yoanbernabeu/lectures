@@ -1,44 +1,28 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import FilterBar from '../components/FilterBar.astro';
 import BookCard from '../components/BookCard.astro';
-import booksData from '@data/books.json';
-import type { Book } from '../types/book';
+import Cover from '../components/Cover.astro';
+import CoverGlow from '../components/CoverGlow.astro';
+import Stars from '../components/Stars.astro';
+import { allBooks, bookUrl, coverOf, excerpt, formatDate, readBooks, reviewOf, splitVerdict, toReadBooks } from '../utils/books';
 
-const books = booksData.books as Book[];
+const reviewed = readBooks.filter(b => b.status === 'finished' && reviewOf(b));
+const [lead, ...others] = reviewed;
+const leadText = splitVerdict(lead ? reviewOf(lead) : '');
+// Tout est déduit de books.json : la phrase mise en titre est la première du champ `comment`
+const major = others.slice(0, 2);
+const recent = others.slice(2, 8);
 
-// Tri déterministe : en lecture, puis les terminés datés (fin la plus récente en tête),
-// puis les terminés sans date de fin, puis la pile à lire. Les deux derniers groupes
-// suivent l'ordre d'ajout inverse — la position dans books.json, derniers arrivés en tête.
-const addedOrder = new Map(books.map((book, i) => [book, i]));
-const group = (book: Book) => {
-  if (book.status === 'reading') return 0;
-  if (book.status === 'finished') return book.endDate ? 1 : 2;
-  return 3;
-};
-const sorted = [...books].sort((a, b) => {
-  const diff = group(a) - group(b);
-  if (diff !== 0) return diff;
-  if (group(a) === 1) {
-    return new Date(b.endDate!).getTime() - new Date(a.endDate!).getTime();
-  }
-  if (group(a) === 0) {
-    return a.title.localeCompare(b.title, 'fr');
-  }
-  return addedOrder.get(b)! - addedOrder.get(a)!;
-});
-
-const stats = {
-  total: books.length,
-  finished: books.filter(b => b.status === 'finished').length,
-  reading: books.filter(b => b.status === 'reading').length,
-  toRead: books.filter(b => b.status === 'to-read').length,
-};
+const reading = readBooks.filter(b => b.status === 'reading');
+const finished = readBooks.filter(b => b.status === 'finished');
+const unreviewed = finished.filter(b => b.endDate && !reviewOf(b)).slice(0, 6);
+const favorites = readBooks.filter(b => b.favorite);
+// Pas deux fois le même livre sur la page
+const shownFavorites = favorites.filter(b => !unreviewed.includes(b)).slice(0, 6);
 
 const title = 'Lectures · YoanDev';
-const description = `Journal de lecture personnel — ${stats.finished} livres terminés, ${stats.reading} en cours, ${stats.toRead} dans la pile à lire.`;
+const description = `Le journal de lecture de Yoan Bernabeu : ${reviewed.length} critiques, ${finished.length} livres lus.`;
 
-// JSON-LD CollectionPage
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -46,100 +30,142 @@ const jsonLd = {
   description,
   url: 'https://lectures.yoandev.co/',
   inLanguage: 'fr-FR',
-  author: {
-    '@type': 'Person',
-    name: 'Yoan Bernabeu',
-    url: 'https://yoandev.co',
-  },
-  numberOfItems: stats.total,
+  author: { '@type': 'Person', name: 'Yoan Bernabeu', url: 'https://yoandev.co' },
+  numberOfItems: allBooks.length,
 };
 ---
 
 <Layout title={title} description={description} type="index">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <!-- Anciens liens de filtre (/?filtre=…&q=…), désormais portés par la bibliothèque -->
+  <script slot="head" is:inline>
+    (function () {
+      var p = new URLSearchParams(location.search);
+      if (!p.has('filtre') && !p.has('q') && !p.has('tri')) return;
+      var toRead = p.get('filtre') === 'to-read';
+      if (p.get('filtre') === 'favorites') p.set('filtre', 'favoris'); else p.delete('filtre');
+      if (toRead) p.delete('tri');
+      var qs = p.toString();
+      location.replace((toRead ? '/a-lire/' : '/bibliotheque/') + (qs ? '?' + qs : ''));
+    })();
+  </script>
 
-  <div class="mx-auto max-w-7xl px-4 pb-24 md:px-6">
-    <!-- HERO -->
-    <header class="relative pt-16 pb-12 md:pt-24 md:pb-20">
-      <!-- Category label -->
-      <p class="mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.35em] text-amber/80">
-        <span class="h-px w-8 bg-amber/50"></span>
-        Journal de lecture · {new Date().getFullYear()}
-      </p>
-
-      <!-- Title -->
-      <h1 class="font-display text-[12vw] leading-[0.92] tracking-tightest text-ink-50 md:text-[88px] lg:text-[104px]">
-        <span class="block">Des pages,</span>
-        <span class="block italic text-amber font-display-wonk">
-          des traces,
-        </span>
-        <span class="block">
-          une <span class="relative inline-block">
-            bibliothèque
-            <svg class="absolute -bottom-1 left-0 h-2 w-full text-amber/70" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0,6 Q75,1 150,5 T300,4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
-          </span>.
-        </span>
-      </h1>
-
-      <!-- Lede paragraph + stats -->
-      <div class="mt-10 grid gap-10 md:grid-cols-[1fr,auto] md:items-end">
-        <p class="max-w-xl font-sans text-lg leading-relaxed text-ink-200">
-          {stats.finished} ouvrages lus, {stats.reading} en cours, {stats.toRead} qui attendent leur tour. Ici je consigne, avec plus de sincérité que de méthode, ce que je traverse — romans, essais, SF, brûlots politiques.
-        </p>
-
-        <dl class="flex flex-wrap items-end gap-x-8 gap-y-4 text-ink-100">
-          <div class="flex flex-col">
-            <dt class="text-[10px] uppercase tracking-[0.2em] text-ink-400">Terminés</dt>
-            <dd class="font-display text-4xl tabular-nums text-amber">{stats.finished}</dd>
+  {lead && (
+    <article class="relative isolate">
+      <CoverGlow color={coverOf(lead).color} />
+      <div class="mx-auto max-w-6xl px-4 md:px-6">
+        <h1 class="border-b border-ink-50/10 pb-4 font-display text-lg italic text-ink-200">
+          Journal de lecture de Yoan Bernabeu
+        </h1>
+        <div class="grid gap-x-16 gap-y-10 pb-16 pt-10 md:grid-cols-[1fr,300px] md:pb-24 md:pt-16 lg:grid-cols-[1fr,360px]">
+          <div>
+            {leadText.verdict && (
+              <p class="verdict text-[42px] leading-[1.02] text-ink-50 sm:text-6xl lg:text-[80px]">{leadText.verdict}</p>
+            )}
+            <h2 class="mt-8 font-display text-2xl italic tracking-display text-amber md:text-3xl">
+              <a href={bookUrl(lead)} class="decoration-1 underline-offset-4 hover:underline">{lead.title}</a>
+            </h2>
+            <p class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-ink-200">
+              <span>{lead.authors.join(', ')}</span>
+              <Stars rating={lead.rating} />
+              {lead.endDate && <time datetime={lead.endDate}>lu en {formatDate(lead.endDate, { month: 'long', year: 'numeric' })}</time>}
+            </p>
           </div>
-          <div class="flex flex-col">
-            <dt class="text-[10px] uppercase tracking-[0.2em] text-ink-400">En cours</dt>
-            <dd class="font-display text-4xl tabular-nums text-inkblue">{stats.reading}</dd>
-          </div>
-          <div class="flex flex-col">
-            <dt class="text-[10px] uppercase tracking-[0.2em] text-ink-400">À lire</dt>
-            <dd class="font-display text-4xl tabular-nums text-ink-100">{stats.toRead}</dd>
-          </div>
-        </dl>
+          <a href={bookUrl(lead)} tabindex="-1" aria-hidden="true" class="group order-first w-52 md:order-none md:row-span-2 md:w-full">
+            <Cover book={lead} width={360} priority morph class="transition duration-700 ease-out group-hover:-translate-y-1 group-hover:shadow-book-hover" />
+          </a>
+          <p class="review text-[19px] text-ink-100 lg:columns-2 lg:gap-10">{excerpt(leadText.rest, 700)}</p>
+        </div>
+      </div>
+    </article>
+  )}
+
+  <div class="mx-auto max-w-6xl px-4 md:px-6">
+    {reading.length > 0 && (
+      <section class="border-b border-ink-50/10 py-10">
+        <h2 class="font-display text-2xl text-ink-50">En ce moment</h2>
+        <ul class="mt-5 flex flex-wrap gap-x-12 gap-y-6">
+          {reading.map(book => (
+            <li class="relative flex items-center gap-4">
+              <Cover book={book} width={64} class="w-16" />
+              <div>
+                <a href={bookUrl(book)} class="card-link font-display text-lg text-ink-50 hover:underline">{book.title}</a>
+                <p class="text-sm text-ink-300">{book.authors.join(', ')}{book.progress ? `, ${book.progress} %` : ''}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section aria-labelledby="critiques" class="pt-14 md:pt-20">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+        <h2 id="critiques" class="font-display text-4xl tracking-tightest text-ink-50 md:text-5xl">Critiques récentes</h2>
+        <a href="/bibliotheque/?filtre=critiques" class="text-link">Lire les {reviewed.length} critiques</a>
       </div>
 
-      <div class="hairline-divider mt-14"></div>
-    </header>
+      <div class="mt-10 grid gap-x-16 gap-y-14 md:grid-cols-2 md:gap-y-20">
+        {major.map(book => {
+          const { verdict, rest } = splitVerdict(reviewOf(book));
+          return (
+            <article class="group relative grid grid-cols-[120px,1fr] gap-x-6 gap-y-6 lg:grid-cols-[190px,1fr] lg:gap-x-8">
+              <Cover book={book} width={190} morph class="self-start transition duration-500 ease-out group-hover:-translate-y-1 group-hover:shadow-book-hover" />
+              <div>
+                <p class="verdict text-[26px] leading-[1.1] text-ink-50 lg:text-[34px]">{verdict ?? excerpt(rest, 120)}</p>
+                <h3 class="mt-4 font-display text-lg italic leading-snug text-amber"><a href={bookUrl(book)} class="card-link">{book.title}</a></h3>
+                <p class="mt-1 flex flex-wrap items-center gap-x-3 text-sm text-ink-300"><span>{book.authors.join(', ')}</span><Stars rating={book.rating} class="h-3 w-3" /></p>
+              </div>
+              {verdict && <p class="review col-span-2 text-[17px] text-ink-200">{excerpt(rest, 260)}</p>}
+            </article>
+          );
+        })}
+      </div>
 
-    <!-- FILTER -->
-    <FilterBar />
-
-    <!-- GRID -->
-    <section
-      aria-label="Liste des livres"
-      class="grid gap-x-5 gap-y-10 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 pt-10"
-    >
-      {sorted.map((book, i) => (
-        <BookCard book={book} index={i} priority={i < 6} featured={i === 0} />
-      ))}
+      <ul class="mt-16 border-t border-ink-50/10 md:mt-20">
+        {recent.map(book => {
+          const { verdict, rest } = splitVerdict(reviewOf(book));
+          return (
+            <li class="group relative grid grid-cols-[64px,1fr] items-center gap-x-6 border-b border-ink-50/10 py-6 md:grid-cols-[72px,1fr,260px] md:gap-x-10">
+              <Cover book={book} width={72} morph class="row-span-2 self-start md:row-span-1" />
+              <p class="verdict text-[22px] leading-[1.15] text-ink-50 transition-colors duration-300 group-hover:text-amber md:text-[30px]">{verdict ?? excerpt(rest, 120)}</p>
+              <div class="mt-3 md:mt-0">
+                <h3 class="font-display text-[17px] italic leading-snug text-ink-100"><a href={bookUrl(book)} class="card-link">{book.title}</a></h3>
+                <p class="mt-1 flex flex-wrap items-center gap-x-3 text-sm text-ink-300"><span>{book.authors.join(', ')}</span><Stars rating={book.rating} class="h-3 w-3" /></p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </section>
 
-    <!-- Footer signature -->
-    <footer class="mt-24 pt-10 border-t border-ink-700/60 space-y-6">
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] uppercase tracking-[0.22em] text-ink-300">
-        <a href="/auteurs/" class="hover:text-amber transition-colors">Auteurs</a>
-        <a href="/genres/" class="hover:text-terracotta transition-colors">Genres</a>
-        <a href="/editeurs/" class="hover:text-inkblue transition-colors">Éditeurs</a>
-      </div>
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <p class="font-display italic text-ink-300">
-          <span class="text-amber">—</span> Ceci n'est pas une critique, c'est un journal.
-        </p>
-        <p class="text-[11px] uppercase tracking-[0.2em] text-ink-400">
-          <a href="https://yoandev.co" class="hover:text-amber transition-colors">yoandev.co</a>
-          <span class="mx-2 text-ink-600">·</span>
-          <a href="https://www.babelio.com/monprofil.php?id_user=1747636" class="hover:text-amber transition-colors">Babelio</a>
-          <span class="mx-2 text-ink-600">·</span>
-          <a href="/rss.xml" class="hover:text-amber transition-colors">RSS</a>
-        </p>
-      </div>
-    </footer>
+    {unreviewed.length > 0 && (
+      <section aria-labelledby="sans-critique" class="pt-16 md:pt-20">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+          <h2 id="sans-critique" class="font-display text-4xl tracking-tightest text-ink-50 md:text-5xl">Lus récemment, sans critique</h2>
+          <a href="/bibliotheque/" class="text-link">Voir toutes mes lectures</a>
+        </div>
+        <div class="book-grid mt-8">
+          {unreviewed.map(book => <BookCard book={book} />)}
+        </div>
+      </section>
+    )}
+
+    {favorites.length > 0 && (
+      <section aria-labelledby="favoris" class="pt-16 md:pt-20">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+          <h2 id="favoris" class="font-display text-4xl tracking-tightest text-ink-50 md:text-5xl">Coups de cœur</h2>
+          <a href="/bibliotheque/?filtre=favoris" class="text-link">Voir les {favorites.length} coups de cœur</a>
+        </div>
+        <div class="book-grid mt-8">
+          {shownFavorites.map(book => <BookCard book={book} morph={false} />)}
+        </div>
+      </section>
+    )}
+
+    {toReadBooks.length > 0 && (
+      <p class="mt-20 border-t border-ink-50/10 pt-8 text-lg text-ink-200">
+        Et {toReadBooks.length} livres qui attendent leur tour, rangés à part : <a href="/a-lire/" class="text-link !text-lg">voir la pile à lire</a>.
+      </p>
+    )}
   </div>
 </Layout>

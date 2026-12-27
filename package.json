@@ -10,23 +10,22 @@
     "preview": "astro preview",
     "astro": "astro",
     "og:generate": "node scripts/generate-og.mjs",
+    "refresh": "npm run cache:refresh && npm run covers:refresh && npm run og:generate && npm run validate",
+    "covers:refresh": "node scripts/refresh-covers.mjs",
     "cache:refresh": "node --env-file-if-exists=.env scripts/refresh-cache.mjs",
     "cache:refresh:force": "node --env-file-if-exists=.env scripts/refresh-cache.mjs --force"
   },
   "dependencies": {
-    "@alpinejs/collapse": "^3.14.8",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.2",
     "@astrojs/tailwind": "^5.1.0",
     "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource-variable/inter-tight": "^5.3.0",
-    "alpinejs": "^3.14.8",
     "astro": "^5.2.5",
     "astro-seo": "^0.8.4",
     "tailwindcss": "^3.4.1"
   },
   "devDependencies": {
-    "@types/alpinejs": "^3.13.11",
     "@types/node": "^22.13.1",
     "lightningcss": "1.29.1",
     "puppeteer-core": "^25.3.0",

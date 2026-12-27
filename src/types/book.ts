@@ -4,6 +4,8 @@ export interface Book {
   id: string;
   googleBooksId: string;
   babelioBookId?: string;
+  /** Seulement si Google Books ne le donne pas, ou donne celui d'une autre édition */
+  isbn?: string;
   status: BookStatus;
   genres?: string[];
   progress?: number;

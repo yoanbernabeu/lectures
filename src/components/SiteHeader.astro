@@ -2,58 +2,42 @@
 const pathname = Astro.url.pathname;
 
 const navItems = [
-  { href: '/', label: 'Accueil', short: 'Accueil', match: (p: string) => p === '/' },
-  { href: '/auteurs/', label: 'Auteurs', short: 'Auteurs', match: (p: string) => p.startsWith('/auteur') },
-  { href: '/genres/', label: 'Genres', short: 'Genres', match: (p: string) => p.startsWith('/genre') },
-  { href: '/editeurs/', label: 'Éditeurs', short: 'Édit.', match: (p: string) => p.startsWith('/editeur') },
-  { href: '/stats/', label: 'Stats', short: 'Stats', match: (p: string) => p.startsWith('/stats') },
+  { href: '/bibliotheque/', label: 'Bibliothèque', match: (p: string) => p.startsWith('/bibliotheque') },
+  { href: '/a-lire/', label: 'À lire', match: (p: string) => p.startsWith('/a-lire') },
+  { href: '/auteurs/', label: 'Auteurs', match: (p: string) => p.startsWith('/auteur') },
+  { href: '/genres/', label: 'Genres', match: (p: string) => p.startsWith('/genre') },
+  { href: '/stats/', label: 'Stats', match: (p: string) => p.startsWith('/stats') },
 ];
 ---
 
-<header
-  class="relative z-30 border-b border-ink-700/40 bg-ink-900/80 backdrop-blur-md"
-  transition:persist
->
-  <div class="mx-auto max-w-7xl px-3 md:px-6">
-    <div class="flex h-14 items-center justify-between gap-2">
-      <!-- Logo / nom du site → accueil -->
-      <a
-        href="/"
-        class="group inline-flex items-baseline gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 focus-visible:ring-offset-ink-900 rounded-sm"
-        aria-label="Retour à l'accueil"
-      >
-        <span class="font-display italic text-base md:text-lg text-amber leading-none group-hover:text-amber/90 transition-colors">
-          Lectures
-        </span>
-        <span class="hidden sm:inline text-[10px] uppercase tracking-[0.22em] text-ink-400 group-hover:text-ink-200 transition-colors">
-          · YoanDev
-        </span>
-      </a>
+<header class="mx-auto grid max-w-6xl grid-cols-[1fr,auto] items-center gap-x-8 gap-y-3 px-4 py-4 md:grid-cols-[auto,1fr,auto] md:px-6 md:py-5">
+  <a href="/" class="font-display-wonk text-[26px] italic leading-none tracking-display text-amber" aria-label="Lectures, accueil">
+    Lectures
+  </a>
 
-      <!-- Nav compacte — labels lisibles aussi sur mobile -->
-      <nav aria-label="Navigation principale" class="flex items-center gap-0.5 md:gap-1">
-        {navItems.map(({ href, label, short, match }) => {
-          const isActive = match(pathname);
-          return (
-            <a
-              href={href}
-              data-astro-prefetch="hover"
-              aria-current={isActive ? 'page' : undefined}
-              class={`relative rounded-full px-2 md:px-3 py-1.5 text-[10px] md:text-[11px] uppercase tracking-[0.14em] md:tracking-[0.22em] transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-amber/60 ${
-                isActive
-                  ? 'text-amber'
-                  : 'text-ink-200 hover:text-ink-50'
-              }`}
-            >
-              <span class="md:hidden">{short}</span>
-              <span class="hidden md:inline">{label}</span>
-              {isActive && (
-                <span class="absolute -bottom-px left-1/2 h-px w-5 md:w-6 -translate-x-1/2 bg-amber"></span>
-              )}
-            </a>
-          );
-        })}
-      </nav>
-    </div>
-  </div>
+  <button
+    type="button"
+    data-search-open
+    aria-haspopup="dialog"
+    class="flex items-center gap-2.5 rounded-full border border-ink-600 bg-ink-800/70 px-4 py-2 text-[15px] text-ink-100 transition-colors hover:border-amber/60 hover:text-ink-50 md:order-3"
+  >
+    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="10.5" cy="10.5" r="6.5" /><path d="m20 20-4.8-4.8" />
+    </svg>
+    Rechercher
+    <kbd class="hidden font-sans text-[13px] text-ink-300 lg:inline" data-search-shortcut>Ctrl K</kbd>
+  </button>
+
+  <nav aria-label="Navigation principale" class="col-span-2 -mx-1 flex justify-between text-[15px] md:order-2 md:col-span-1 md:mx-0 md:justify-start md:gap-5">
+    {navItems.map(({ href, label, match }) => (
+      <a
+        href={href}
+        data-astro-prefetch="hover"
+        aria-current={match(pathname) ? 'page' : undefined}
+        class="px-1 py-1 text-ink-200 transition-colors hover:text-ink-50 aria-[current=page]:text-amber"
+      >
+        {label}
+      </a>
+    ))}
+  </nav>
 </header>

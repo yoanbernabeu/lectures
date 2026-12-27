@@ -11,7 +11,9 @@ critique personnelle et métadonnées de chaque livre.
 
 ## Pages principales
 
-- [Accueil](https://lectures.yoandev.co/) : toute la bibliothèque, filtrable par statut et recherche
+- [Accueil](https://lectures.yoandev.co/) : les dernières critiques
+- [Bibliothèque](https://lectures.yoandev.co/bibliotheque/) : tous les livres lus, avec recherche et filtres
+- [À lire](https://lectures.yoandev.co/a-lire/) : la pile à lire
 - [Statistiques](https://lectures.yoandev.co/stats/) : rythme de lecture, top auteurs et genres
 - [Auteurs](https://lectures.yoandev.co/auteurs/) : index des auteurs lus
 - [Genres](https://lectures.yoandev.co/genres/) : index des genres

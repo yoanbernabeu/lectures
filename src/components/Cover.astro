@@ -1,0 +1,44 @@
+---
+import type { Book } from '../types/book';
+import { coverOf, coverSrc } from '../utils/books';
+
+interface Props {
+  book: Book;
+  /** Largeur affichée maximale, en pixels CSS */
+  width: number;
+  priority?: boolean;
+  /** Relie la couverture à celle de la fiche pendant la transition de page (une seule fois par page) */
+  morph?: boolean;
+  class?: string;
+}
+
+const { book, width, priority = false, morph = false, class: className = '' } = Astro.props;
+const cover = coverOf(book);
+const src = coverSrc(cover, width);
+const srcset = cover.src?.includes('{w}') ? `${src} 1x, ${coverSrc(cover, Math.min(width * 2, 800))} 2x` : undefined;
+---
+
+<div
+  class={`relative aspect-[2/3] overflow-hidden rounded-[2px] shadow-book ${className}`}
+  style={`background-color:${cover.color}`}
+  transition:name={morph ? `cover-${book.id}` : undefined}
+>
+  {src ? (
+    <img
+      src={src}
+      srcset={srcset}
+      alt=""
+      width={width}
+      height={Math.round(width * 1.5)}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
+      decoding="async"
+      class="h-full w-full object-cover"
+    />
+  ) : (
+    <div class="flex h-full flex-col justify-between bg-gradient-to-br from-ink-600 to-ink-700 p-[10%] text-ink-100" aria-hidden="true">
+      <span class="font-display italic text-base leading-tight line-clamp-5">{book.title}</span>
+      <span class="text-xs leading-tight line-clamp-2">{book.authors?.[0]}</span>
+    </div>
+  )}
+</div>

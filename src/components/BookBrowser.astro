@@ -1,0 +1,146 @@
+---
+/** Grille de livres avec recherche, filtres et tri. État synchronisé dans l'URL (?q=…&filtre=…&genre=…&tri=…). */
+import type { Book } from '../types/book';
+import { reviewOf } from '../utils/books';
+import { genreKeywords, genreLabel } from '../utils/genres';
+import { fetchGoogleBooksData } from '../utils/googleBooks';
+import BookCard from './BookCard.astro';
+
+interface Props {
+  books: Book[];
+  filters?: { id: string; label: string; test: (book: Book) => boolean }[];
+  sorts: { id: string; label: string }[];
+}
+const { books, filters = [], sorts } = Astro.props;
+
+const genreCount = new Map<string, number>();
+books.forEach(b => b.genres?.forEach(g => genreCount.set(g, (genreCount.get(g) ?? 0) + 1)));
+const genres = [...genreCount].sort((a, b) => b[1] - a[1]);
+
+const items = await Promise.all(books.map(async book => ({
+  book,
+  publisher: (await fetchGoogleBooksData(book.googleBooksId))?.publisher ?? '',
+  tags: filters.filter(f => f.test(book)).map(f => f.id).join(' '),
+})));
+const field = 'rounded-full border border-ink-600 bg-ink-800/70 px-4 py-2.5 text-[15px] text-ink-50 placeholder:text-ink-300 transition-colors hover:border-ink-500 focus:border-amber/60';
+---
+
+<div data-browser>
+  <form role="search" class="flex flex-wrap items-center gap-3" onsubmit="return false">
+    <input
+      type="search" name="q" autocomplete="off" spellcheck="false"
+      aria-label="Filtrer par titre, auteur ou mot d'une critique"
+      placeholder="Filtrer par titre, auteur…"
+      class={`${field} w-full md:w-72`}
+    />
+    <select name="genre" aria-label="Genre" class={`${field} min-w-0 flex-1 md:flex-none`}>
+      <option value="">Tous les genres</option>
+      {genres.map(([genre, count]) => <option value={genre}>{genreLabel(genre)} ({count})</option>)}
+    </select>
+    <select name="tri" aria-label="Trier" class={`${field} min-w-0 flex-1 md:flex-none`}>
+      {sorts.map((sort, i) => <option value={i === 0 ? '' : sort.id}>{sort.label}</option>)}
+    </select>
+    {filters.length > 0 && (
+      <fieldset class="flex w-full flex-wrap gap-x-6 gap-y-2 pt-1 text-[15px]">
+        <legend class="sr-only">Afficher</legend>
+        {[{ id: '', label: 'Tout', test: () => true }, ...filters].map(({ id, label, test }) => (
+          <label class="cursor-pointer text-ink-200 hover:text-ink-50 transition-colors has-[:checked]:text-amber has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-amber">
+            <input type="radio" name="filtre" value={id} checked={id === ''} class="sr-only" />
+            {label} <span class="text-ink-300">{books.filter(test).length}</span>
+          </label>
+        ))}
+      </fieldset>
+    )}
+  </form>
+
+  <p data-count role="status" class="mb-6 mt-8 text-[15px] text-ink-300">{books.length} livres</p>
+  <div data-grid class="book-grid">
+    {items.map(({ book, publisher, tags }, i) => (
+      <div
+        data-item
+        data-title={book.title}
+        data-authors={(book.authors ?? []).join(', ')}
+        data-genres={(book.genres ?? []).join(' ')}
+        data-keywords={genreKeywords(book.genres)}
+        data-publisher={publisher}
+        data-review={reviewOf(book)}
+        data-rating={book.rating ?? 0}
+        data-tags={tags}
+      >
+        <BookCard book={book} priority={i < 6} />
+      </div>
+    ))}
+  </div>
+  <button type="button" data-reset hidden class="text-link">Effacer les filtres</button>
+</div>
+
+<script>
+  import { indexEntry, search } from '../scripts/search';
+
+  function setup() {
+    const root = document.querySelector<HTMLElement>('[data-browser]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const form = root.querySelector('form')!;
+    const grid = root.querySelector<HTMLElement>('[data-grid]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const reset = root.querySelector<HTMLButtonElement>('[data-reset]')!;
+    const items = [...root.querySelectorAll<HTMLElement>('[data-item]')];
+    const index = items.map(el => ({
+      ...indexEntry({
+        title: el.dataset.title!, authors: el.dataset.authors!, genres: el.dataset.keywords!,
+        publisher: el.dataset.publisher!, review: el.dataset.review!,
+      }),
+      item: el,
+    }));
+    const keys = ['q', 'filtre', 'genre', 'tri'];
+    const control = (name: string) => form.elements.namedItem(name) as HTMLInputElement | RadioNodeList | null;
+    const value = (name: string) => control(name)?.value.trim() ?? '';
+
+    const compare: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+      note: (a, b) => Number(b.dataset.rating) - Number(a.dataset.rating),
+      titre: (a, b) => a.dataset.title!.localeCompare(b.dataset.title!, 'fr', { numeric: true }),
+      auteur: (a, b) => a.dataset.authors!.localeCompare(b.dataset.authors!, 'fr'),
+    };
+
+    const apply = () => {
+      const [q, tag, genre, sort] = keys.map(value);
+      // Avec une recherche et sans tri choisi, les résultats restent par pertinence
+      let found = q ? search(index, q) : [...items];
+      found = found.filter(el =>
+        (!tag || el.dataset.tags!.split(' ').includes(tag))
+        && (!genre || el.dataset.genres!.split(' ').includes(genre)));
+      if (compare[sort]) found.sort(compare[sort]);
+      grid.replaceChildren(...found);
+
+      count.textContent = found.length
+        ? `${found.length} livre${found.length > 1 ? 's' : ''}`
+        : 'Aucun livre ne correspond à ces critères.';
+      reset.hidden = found.length > 0;
+
+      const params = new URLSearchParams(keys.map(k => [k, value(k)]).filter(([, v]) => v));
+      const url = location.pathname + (params.size ? `?${params}` : '');
+      // Conserve l'état d'Astro, utilisé pour restaurer le défilement
+      history.replaceState(history.state, '', url);
+    };
+
+    const params = new URLSearchParams(location.search);
+    for (const key of keys) {
+      const wanted = params.get(key);
+      const el = control(key);
+      if (!wanted || !el) continue;
+      const before = el.value;
+      el.value = wanted;
+      if (el.value !== wanted) el.value = before; // valeur inconnue dans l'URL
+    }
+
+    form.addEventListener('input', apply);
+    reset.addEventListener('click', () => {
+      form.reset();
+      apply();
+      form.querySelector('input')!.focus();
+    });
+    if (keys.some(value)) apply();
+  }
+  document.addEventListener('astro:page-load', setup);
+</script>

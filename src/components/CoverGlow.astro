@@ -1,0 +1,11 @@
+---
+/** Lueur discrète, de la couleur de la couverture, derrière une critique mise en avant. */
+interface Props { color: string }
+const { color } = Astro.props;
+---
+
+<div
+  aria-hidden="true"
+  class="pointer-events-none absolute inset-x-0 -top-24 -z-10 h-[130%] max-h-[1100px]"
+  style={`background:radial-gradient(ellipse 48% 52% at 74% 42%, ${color}, transparent 72%);opacity:.75`}
+></div>

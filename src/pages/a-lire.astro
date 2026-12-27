@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BookBrowser from '../components/BookBrowser.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { toReadBooks } from '../utils/books';
+
+const sorts = [
+  { id: 'recent', label: 'Ajoutés récemment' },
+  { id: 'titre', label: 'Par titre' },
+  { id: 'auteur', label: 'Par auteur' },
+];
+---
+
+<Layout title="À lire · Lectures · YoanDev" description={`Les ${toReadBooks.length} livres de ma pile à lire.`}>
+  <div class="mx-auto max-w-6xl px-4 md:px-6">
+    <PageHeader title="À lire">Les livres que j'ai repérés, mais pas encore ouverts.</PageHeader>
+    <BookBrowser books={toReadBooks} sorts={sorts} />
+  </div>
+</Layout>

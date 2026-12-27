@@ -2,6 +2,8 @@
 import { SEO } from 'astro-seo';
 import { ClientRouter } from 'astro:transitions';
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SearchDialog from '../components/SearchDialog.astro';
 // Polices auto-hébergées (axes SOFT/WONK/opsz de Fraunces inclus via "full")
 import '@fontsource-variable/fraunces/full.css';
 import '@fontsource-variable/fraunces/full-italic.css';
@@ -113,7 +115,7 @@ const canonical = new URL(url.pathname, 'https://lectures.yoandev.co').href;
 
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-amber focus:px-5 focus:py-2 focus:text-sm focus:font-medium focus:text-ink-900"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-amber focus:px-5 focus:py-2 focus:text-sm focus:font-medium focus:text-ink-900"
     >
       Aller au contenu
     </a>
@@ -123,17 +125,9 @@ const canonical = new URL(url.pathname, 'https://lectures.yoandev.co').href;
       <main id="main">
         <slot />
       </main>
+      <SiteFooter />
     </div>
-
-    <script>
-      import Alpine from 'alpinejs';
-      import collapse from '@alpinejs/collapse';
-      if (!(window as any).__alpine_started) {
-        Alpine.plugin(collapse);
-        Alpine.start();
-        (window as any).__alpine_started = true;
-      }
-    </script>
+    <SearchDialog />
 
     <style is:global>
       html {
@@ -154,68 +148,49 @@ const canonical = new URL(url.pathname, 'https://lectures.yoandev.co').href;
         font-family: 'Fraunces Variable', ui-serif, Georgia, serif;
         font-variation-settings: 'opsz' 144, 'SOFT' 60, 'WONK' 1;
       }
-      .paper-card {
-        position: relative;
-        background: linear-gradient(180deg, rgba(36,32,26,0.92) 0%, rgba(23,20,15,0.95) 100%);
-        border: 1px solid rgba(245,241,232,0.08);
-        backdrop-filter: blur(12px);
+      /* Texte de critique : Fraunces au corps optique de lecture, plus robuste que le corps d'affiche */
+      .review {
+        font-family: 'Fraunces Variable', ui-serif, Georgia, serif;
+        font-optical-sizing: auto;
+        font-variation-settings: 'SOFT' 50, 'WONK' 0;
+        font-weight: 350;
+        line-height: 1.65;
+        max-width: 68ch;
+        text-wrap: pretty;
       }
-      .paper-card::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(135deg, rgba(224,161,104,0.04) 0%, transparent 40%);
-        pointer-events: none;
+      /* Phrase d'attaque d'une critique, traitée en titre */
+      .verdict {
+        font-family: 'Fraunces Variable', ui-serif, Georgia, serif;
+        font-variation-settings: 'opsz' 144, 'SOFT' 50, 'WONK' 0;
+        font-weight: 380;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
       }
-      .hairline-divider {
-        background: linear-gradient(90deg, transparent, rgba(245,241,232,0.15), transparent);
-        height: 1px;
+      .book-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2.5rem 1.25rem;
       }
-      .reveal {
-        opacity: 0;
-        transform: translateY(24px);
-        transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      @media (min-width: 640px) { .book-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+      @media (min-width: 1024px) { .book-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3rem 1.5rem; } }
+      /* Rend tout le bloc parent (position: relative) cliquable avec un seul vrai lien */
+      .card-link::after { content: ''; position: absolute; inset: 0; }
+      .text-link {
+        font-size: 15px;
+        color: #EDE7D6;
+        text-decoration: underline;
+        text-decoration-color: rgba(224, 161, 104, 0.6);
+        text-underline-offset: 4px;
       }
-      .reveal.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      .skeleton-shimmer {
-        background: linear-gradient(90deg, rgba(245,241,232,0.04) 0%, rgba(245,241,232,0.08) 50%, rgba(245,241,232,0.04) 100%);
-        background-size: 400px 100%;
-        animation: shimmer 2s linear infinite;
-      }
-      @keyframes shimmer {
-        0% { background-position: -400px 0; }
-        100% { background-position: 400px 0; }
-      }
+      .text-link:hover { color: #E0A168; }
+      :focus-visible { outline: 2px solid #E0A168; outline-offset: 3px; }
+      input[type='search']::-webkit-search-cancel-button { filter: invert(1); }
+      select { color-scheme: dark; }
       ::view-transition-old(root),
       ::view-transition-new(root) {
         animation-duration: 0.35s;
       }
     </style>
 
-    <script is:inline>
-      (function () {
-        function initReveal() {
-          const els = document.querySelectorAll('.reveal:not(.is-visible)');
-          if (!('IntersectionObserver' in window) || !els.length) {
-            els.forEach(el => el.classList.add('is-visible'));
-            return;
-          }
-          const io = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                io.unobserve(entry.target);
-              }
-            });
-          }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
-          els.forEach(el => io.observe(el));
-        }
-        document.addEventListener('astro:page-load', initReveal);
-        document.addEventListener('DOMContentLoaded', initReveal);
-      })();
-    </script>
   </body>
 </html>

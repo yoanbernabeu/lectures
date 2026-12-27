@@ -172,14 +172,14 @@ Cette stratégie d'écriture immédiate garantit qu'en cas de crash / interrupti
 
 #### 3.h — Populer le cache Google Books
 
-Le site utilise `src/data/google-books-cache.json` comme **source unique** des métadonnées Google Books (le build ne fait plus d'appel API). Dès qu'on ajoute un livre avec un vrai `googleBooksId` (non préfixé par `local:`), il faut ajouter une entrée dans ce cache — sinon la page détail sera dégradée jusqu'au prochain `npm run cache:refresh`.
+Le site utilise `src/data/google-books-cache.json` comme **source unique** des métadonnées Google Books (le build ne fait plus d'appel API). Dès qu'on ajoute un livre avec un vrai `googleBooksId` (non préfixé par `local:`), il faut ajouter une entrée dans ce cache — sinon la page détail sera dégradée jusqu'au prochain `npm run refresh`.
 
 Deux options :
 
 **Option A (simple, recommandée)** : en fin de session, lancer une fois le script qui fetche tous les IDs manquants :
 
 ```bash
-npm run cache:refresh
+npm run refresh
 ```
 
 Le script ne fetche que les IDs absents du cache (ou ceux marqués `null` sans raison `local-id`). Rapide si on a ajouté 1-2 livres.
@@ -218,7 +218,7 @@ populate_cache_for_id() {
 populate_cache_for_id "$GOOGLE_BOOKS_ID"
 ```
 
-Pour une session de sync classique avec moins de 10 livres ajoutés, l'option A suffit : finir tous les ajouts, puis `npm run cache:refresh`.
+Pour une session de sync classique avec moins de 10 livres ajoutés, l'option A suffit : finir tous les ajouts, puis `npm run refresh`.
 
 ### Étape 4 — Boucle d'updates
 
@@ -248,7 +248,7 @@ jq --arg id "$LOCAL_ID" --argjson patch "$PATCH" \
 Si tu as utilisé l'option A de l'étape 3.h (cache non populé à la volée), **lance maintenant** :
 
 ```bash
-npm run cache:refresh
+npm run refresh
 ```
 
 Cela remplit `src/data/google-books-cache.json` pour tous les IDs ajoutés pendant la session. Sans ça, les pages détail des nouveaux livres afficheront uniquement les infos de `books.json` (image fallback, description null), pas les métadonnées Google Books (publisher, description longue, pageCount).
@@ -257,7 +257,7 @@ Puis affiche :
 - Nombre de livres ajoutés
 - Nombre de livres mis à jour
 - Liste des livres skippés ou en erreur (avec raison)
-- Suggestion : `npm run dev` pour vérifier visuellement, puis `git diff public/data/books.json src/data/google-books-cache.json` pour relire avant commit (**les deux fichiers doivent être commités ensemble**)
+- Suggestion : `npm run dev` pour vérifier visuellement, puis `git diff public/data/books.json src/data/` pour relire avant commit (**`books.json`, `src/data/*.json` et `public/og/` doivent être commités ensemble**)
 
 ## Conventions importantes
 

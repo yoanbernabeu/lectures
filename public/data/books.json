@@ -255,6 +255,7 @@
       ],
       "description": "   Published in 1937, twelve years before Orwell's <i>1984</i>, this novel projects a totally male-controlled fascist world that has eliminated women as we know them. They are breeders, kept as cattle, while men in this post-Hitlerian world are embittered automatons, fearful of all feelings, having abolished all history, education, creativity, books, and art. Not even the memory of culture remains. The plot centers on a \"misfit\" who asks, as readers must, \"How could this have happenned?\" <b>Ann J. Lane</b> calls the novel a \"brilliant, chilling dystopia.\" \"This is a powerful, haunting vision of the inner and outer worlds of male violence.\"-<b>Blanche Wiesen Cook</b>, author of <i>Eleanor Roosevelt: Volume One, 1884-1933</i>",
       "babelioBookId": "871093",
+      "isbn": "9782266280549",
       "genres": [
         "sci-fi",
         "dystopie",
@@ -1655,6 +1656,7 @@
       "id": "810df1f5-cd5d-4cb0-9cd6-fa78503ed8a3",
       "googleBooksId": "local:openlibrary:OL115341W",
       "babelioBookId": "961487",
+      "isbn": "9782843448744",
       "status": "finished",
       "genres": [
         "sci-fi",
@@ -1782,6 +1784,7 @@
       "id": "f65bf3b6-4f95-42bc-ba35-84b79f0b927e",
       "googleBooksId": "local:openlibrary:OL9992457W",
       "babelioBookId": "241853",
+      "isbn": "9782742730896",
       "status": "to-read",
       "genres": [
         "roman",
@@ -1820,6 +1823,7 @@
       "id": "63c2d65c-d51e-49fa-ac87-4524e71d21d5",
       "googleBooksId": "local:openlibrary:OL38072161W",
       "babelioBookId": "454088",
+      "isbn": "9782708707948",
       "status": "to-read",
       "genres": [
         "essai",
@@ -1840,6 +1844,7 @@
       "id": "6b4054ed-367d-4042-8b86-38342975b819",
       "googleBooksId": "local:openlibrary:OL1323777W",
       "babelioBookId": "235313",
+      "isbn": "9782707149039",
       "status": "to-read",
       "genres": [
         "essai",
@@ -1951,6 +1956,7 @@
       "id": "b154cbdb-af59-4f27-9ab4-c18cf7c247a3",
       "googleBooksId": "local:openlibrary:OL28951163W",
       "babelioBookId": "1266270",
+      "isbn": "9782843449734",
       "status": "to-read",
       "genres": [
         "sci-fi",
@@ -2080,6 +2086,7 @@
       "id": "9253968f-4fb0-47f7-894f-e4d22ff7b7d5",
       "googleBooksId": "local:babelio:756004",
       "babelioBookId": "756004",
+      "isbn": "9782367190419",
       "status": "to-read",
       "genres": [
         "sci-fi",
@@ -2136,6 +2143,7 @@
       "id": "a7333f75-0976-4076-8109-d0a540f94cd4",
       "googleBooksId": "local:openlibrary:OL19721977W",
       "babelioBookId": "1158277",
+      "isbn": "9782373050561",
       "status": "to-read",
       "genres": [
         "sci-fi",
@@ -2724,6 +2732,7 @@
       "id": "907e3692-cee0-48c9-9365-1bb57696d8f9",
       "googleBooksId": "local:openlibrary:OL2885572W",
       "babelioBookId": "8633",
+      "isbn": "9782070419531",
       "status": "to-read",
       "genres": [
         "sci-fi",
@@ -2896,6 +2905,7 @@
       "id": "5ec68743-f88a-4e3b-b2a4-4e06dfaa887a",
       "googleBooksId": "local:babelio:1765696",
       "babelioBookId": "1765696",
+      "isbn": "9782958355562",
       "status": "finished",
       "genres": [
         "roman",
@@ -2918,6 +2928,7 @@
       "id": "e88dd22f-8b0e-4bda-9973-9cc14061950f",
       "googleBooksId": "local:babelio:1892050",
       "babelioBookId": "1892050",
+      "isbn": "9782958355586",
       "status": "finished",
       "genres": [
         "roman",
@@ -3005,6 +3016,7 @@
       "id": "1de45983-ffad-40ae-9b2f-dd299a74711d",
       "googleBooksId": "local:babelio:2086579",
       "babelioBookId": "2086579",
+      "isbn": "9782843033681",
       "status": "finished",
       "genres": [
         "essai"

@@ -1,0 +1,17 @@
+---
+interface Props {
+  rating?: number | null;
+  class?: string;
+}
+const { rating, class: className = 'h-3.5 w-3.5' } = Astro.props;
+---
+
+{rating ? (
+  <span class="inline-flex shrink-0 gap-0.5" role="img" aria-label={`Note : ${rating} sur 5`}>
+    {Array.from({ length: 5 }).map((_, i) => (
+      <svg class={`${className} ${i < rating ? 'text-amber' : 'text-ink-50/20'}`} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 17.3 5.82 21l1.64-7.03L2 9.24l7.19-.62L12 2l2.81 6.62 7.19 .62-5.46 4.73L18.18 21z"/>
+      </svg>
+    ))}
+  </span>
+) : null}

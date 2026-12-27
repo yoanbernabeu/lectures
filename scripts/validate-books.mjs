@@ -4,7 +4,8 @@
  *
  * Erreurs (bloquantes, exit 1) : champs obligatoires manquants, statut inconnu,
  * doublons d'id ou de slug, genre hors taxonomie, incohérences dates/progress/rating.
- * Avertissements (non bloquants) : livre terminé sans endDate, id absent du cache Google Books.
+ * Avertissements (non bloquants) : livre terminé sans endDate, id absent du cache Google Books,
+ * couverture absente de covers.json.
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +14,8 @@ import { dirname, join } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const books = JSON.parse(readFileSync(join(root, 'public/data/books.json'), 'utf8')).books;
 const cache = JSON.parse(readFileSync(join(root, 'src/data/google-books-cache.json'), 'utf8')).entries ?? {};
+
+const covers = JSON.parse(readFileSync(join(root, 'src/data/covers.json'), 'utf8'));
 
 const STATUSES = new Set(['finished', 'reading', 'to-read']);
 const GENRES = new Set([
@@ -89,7 +92,10 @@ for (const book of books) {
     warnings.push(`${label} : terminé sans endDate (exclu des stats temporelles)`);
   }
   if (book.googleBooksId && !book.googleBooksId.startsWith('local:') && !(book.googleBooksId in cache)) {
-    warnings.push(`${label} : "${book.googleBooksId}" absent du cache Google Books (npm run cache:refresh)`);
+    warnings.push(`${label} : "${book.googleBooksId}" absent du cache Google Books (npm run refresh)`);
+  }
+  if (!(book.id in covers)) {
+    warnings.push(`${label} : couverture non analysée, affichée sans couleur ni version nette (npm run refresh)`);
   }
 }
 

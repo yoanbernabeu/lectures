@@ -1,0 +1,260 @@
+---
+/** Recherche globale : ouverte depuis l'en-tête, avec Ctrl/⌘ K ou « / ». */
+---
+
+<dialog
+  id="search-dialog"
+  aria-label="Rechercher un livre"
+  class="m-0 mx-auto w-full max-w-2xl border border-ink-600 bg-ink-800 p-0 text-ink-50 shadow-book backdrop:bg-ink-900/80 backdrop:backdrop-blur-sm max-md:h-dvh max-md:max-h-none max-md:max-w-none md:mt-[10vh] md:rounded-2xl"
+>
+  <div class="flex max-h-dvh flex-col max-md:h-full md:max-h-[76vh]">
+    <div class="flex items-center gap-3 border-b border-ink-600 px-4 md:px-5">
+      <input
+        type="search"
+        role="combobox"
+        aria-expanded="false"
+        aria-controls="search-results"
+        aria-autocomplete="list"
+        aria-label="Titre, auteur, genre, ou mot d'une critique"
+        placeholder="Titre, auteur, genre, mot d'une critique"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="go"
+        class="min-w-0 flex-1 bg-transparent py-5 font-display text-xl text-ink-50 outline-none focus-visible:outline-none placeholder:text-ink-300"
+      />
+      <button type="button" data-search-close class="rounded px-2 py-1 text-[15px] text-ink-200 hover:text-ink-50">Fermer</button>
+    </div>
+    <p data-search-status role="status" class="px-4 py-4 text-[15px] text-ink-200 empty:hidden md:px-5"></p>
+    <div id="search-results" role="listbox" aria-label="Résultats" class="min-h-0 overflow-y-auto overscroll-contain pb-3 empty:hidden"></div>
+  </div>
+</dialog>
+
+<script>
+  import { indexEntry, normalize, queryTokens, search, type Indexed, type SearchEntry } from '../scripts/search';
+
+  const MAX_RESULTS = 12;
+  let indexPromise: Promise<Indexed<SearchEntry>[]> | null = null;
+
+  function loadIndex() {
+    indexPromise ??= fetch('/search.json')
+      .then((res) => {
+        if (!res.ok) throw new Error(String(res.status));
+        return res.json();
+      })
+      .then((entries: SearchEntry[]) => entries.map(indexEntry))
+      .catch((error) => {
+        indexPromise = null; // permet de réessayer à la frappe suivante
+        throw error;
+      });
+    return indexPromise;
+  }
+
+  /** Remplit `el` avec le texte, en surlignant les débuts de mots cherchés. */
+  function highlight(el: HTMLElement, text: string, tokens: string[]) {
+    const plain = normalize(text);
+    let last = 0;
+    for (const { index, 0: word } of plain.matchAll(/[a-z0-9]+/g)) {
+      const token = tokens.filter(t => word.startsWith(t)).sort((a, b) => b.length - a.length)[0];
+      if (!token) continue;
+      el.append(text.slice(last, index));
+      const mark = document.createElement('mark');
+      mark.className = 'bg-transparent text-amber';
+      mark.textContent = text.slice(index, index + token.length);
+      el.append(mark);
+      last = index + token.length;
+    }
+    el.append(text.slice(last));
+  }
+
+  /** Passage de la critique autour du premier mot trouvé, seulement si titre et auteur ne l'expliquent pas. */
+  function reviewSnippet(entry: SearchEntry, tokens: string[]) {
+    const head = normalize(`${entry.title} ${entry.authors}`);
+    const missing = tokens.filter(t => !head.includes(t));
+    if (!missing.length || !entry.review) return null;
+    const plain = normalize(entry.review);
+    for (const { index, 0: word } of plain.matchAll(/[a-z0-9]+/g)) {
+      if (!missing.some(t => word.startsWith(t))) continue;
+      let start = Math.max(0, index - 50);
+      if (start > 0) start = entry.review.indexOf(' ', start) + 1;
+      return (start > 0 ? '…' : '') + entry.review.slice(start, start + 150).trim() + (start + 150 < entry.review.length ? '…' : '');
+    }
+    return null;
+  }
+
+  function option(entry: SearchEntry, id: number, tokens: string[]) {
+    const link = document.createElement('a');
+    link.href = entry.url;
+    link.id = `search-option-${id}`;
+    link.setAttribute('role', 'option');
+    link.setAttribute('aria-selected', 'false');
+    link.tabIndex = -1;
+    link.className = 'flex gap-4 px-4 py-2.5 aria-selected:bg-ink-700 md:px-5';
+
+    const cover = document.createElement('span');
+    cover.className = 'h-[66px] w-11 shrink-0 overflow-hidden';
+    cover.style.backgroundColor = entry.color;
+    if (entry.cover) {
+      const img = document.createElement('img');
+      img.src = entry.cover;
+      img.alt = '';
+      img.className = 'h-full w-full object-cover';
+      cover.append(img);
+    }
+
+    const text = document.createElement('span');
+    text.className = 'min-w-0 self-center';
+    const title = document.createElement('span');
+    title.className = 'block font-display text-lg leading-snug';
+    highlight(title, entry.title, tokens);
+    const meta = document.createElement('span');
+    meta.className = 'block text-sm text-ink-200';
+    highlight(meta, entry.authors, tokens);
+    if (entry.rating) meta.append(`, noté ${entry.rating}/5`);
+    text.append(title, meta);
+    const snippet = reviewSnippet(entry, tokens);
+    if (snippet) {
+      const quote = document.createElement('span');
+      quote.className = 'mt-1 block text-sm leading-snug text-ink-200';
+      highlight(quote, snippet, tokens);
+      text.append(quote);
+    }
+    link.append(cover, text);
+    return link;
+  }
+
+  function setup() {
+    const dialog = document.querySelector<HTMLDialogElement>('#search-dialog');
+    if (!dialog || dialog.dataset.ready) return;
+    dialog.dataset.ready = 'true';
+    const input = dialog.querySelector('input')!;
+    const list = dialog.querySelector<HTMLElement>('#search-results')!;
+    const status = dialog.querySelector<HTMLElement>('[data-search-status]')!;
+    let options: HTMLAnchorElement[] = [];
+    let active = -1;
+    let run = 0;
+
+    const select = (i: number) => {
+      options[active]?.setAttribute('aria-selected', 'false');
+      active = i;
+      const current = options[active];
+      if (!current) return input.removeAttribute('aria-activedescendant');
+      current.setAttribute('aria-selected', 'true');
+      current.scrollIntoView({ block: 'nearest' });
+      input.setAttribute('aria-activedescendant', current.id);
+    };
+
+    const render = async () => {
+      const current = ++run;
+      const query = input.value.trim();
+      const clear = () => {
+        list.replaceChildren();
+        options = [];
+        select(-1);
+        input.setAttribute('aria-expanded', 'false');
+      };
+      if (!query) {
+        clear();
+        status.textContent = '';
+        return;
+      }
+      let index;
+      try {
+        index = await loadIndex();
+      } catch {
+        if (current !== run) return;
+        clear();
+        status.textContent = 'La recherche n’a pas pu se charger. Vérifiez votre connexion, puis réessayez.';
+        return;
+      }
+      if (current !== run) return;
+
+      const tokens = queryTokens(query);
+      const found = tokens.length ? search(index, query) : [];
+      if (!found.length) {
+        clear();
+        status.textContent = `Aucun livre pour « ${query} ». Essayez un seul mot, ou un nom d’auteur.`;
+        return;
+      }
+      const shown = found.slice(0, MAX_RESULTS);
+      status.textContent = found.length > MAX_RESULTS
+        ? `${found.length} livres, les ${MAX_RESULTS} plus proches sont affichés`
+        : `${found.length} livre${found.length > 1 ? 's' : ''}`;
+
+      list.replaceChildren();
+      options = [];
+      for (const [label, toRead] of [['Lus', false], ['Dans la pile à lire', true]] as const) {
+        const entries = shown.filter(e => e.toRead === toRead);
+        if (!entries.length) continue;
+        const group = document.createElement('div');
+        group.setAttribute('role', 'group');
+        group.setAttribute('aria-label', label);
+        const heading = document.createElement('p');
+        heading.className = 'px-4 pb-1 pt-3 text-sm text-ink-300 md:px-5';
+        heading.setAttribute('aria-hidden', 'true');
+        heading.textContent = label;
+        group.append(heading);
+        for (const entry of entries) {
+          const el = option(entry, options.length, tokens);
+          options.push(el);
+          group.append(el);
+        }
+        list.append(group);
+      }
+      input.setAttribute('aria-expanded', 'true');
+      list.scrollTop = 0;
+      active = -1;
+      select(0);
+    };
+
+    input.addEventListener('input', render);
+    dialog.addEventListener('keydown', (e) => {
+      if (!options.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        select((active + (e.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length);
+      } else if (e.key === 'Enter' && e.target === input) {
+        e.preventDefault();
+        options[active]?.click();
+      }
+    });
+    list.addEventListener('pointermove', (e) => {
+      const i = options.indexOf((e.target as Element).closest('a') as HTMLAnchorElement);
+      if (i >= 0 && i !== active) select(i);
+    });
+    list.addEventListener('click', (e) => {
+      const plain = !e.metaKey && !e.ctrlKey && !e.shiftKey;
+      if (plain && (e.target as Element).closest('a')) dialog.close();
+    });
+    // Clic sur le fond : la cible est la boîte elle-même
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.querySelector('[data-search-close]')!.addEventListener('click', () => dialog.close());
+
+    document.querySelectorAll<HTMLElement>('[data-search-open]').forEach((button) => {
+      button.addEventListener('click', openSearch);
+      button.addEventListener('pointerenter', () => loadIndex().catch(() => {}), { once: true });
+    });
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) {
+      document.querySelectorAll('[data-search-shortcut]').forEach((el) => { el.textContent = '⌘K'; });
+    }
+  }
+
+  function openSearch() {
+    const dialog = document.querySelector<HTMLDialogElement>('#search-dialog');
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    const input = dialog.querySelector('input')!;
+    input.focus();
+    input.select();
+    loadIndex().catch(() => {});
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const typing = (e.target as HTMLElement).closest?.('input, select, textarea, [contenteditable]');
+    if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing)) {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+  document.addEventListener('astro:page-load', setup);
+</script>
