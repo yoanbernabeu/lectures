@@ -1,0 +1,137 @@
+---
+/** Étagère en bois (photo générée, public/etagere.webp) : la dernière critique de face, puis une tranche de couverture par lecture précédente, d'autant plus large que le livre est épais. */
+import type { Book } from '../types/book';
+import { bookUrl, coverOf, coverSrc } from '../utils/books';
+import { fetchGoogleBooksData } from '../utils/googleBooks';
+import Cover from './Cover.astro';
+
+interface Props {
+  front: Book;
+  books: Book[];
+}
+const { front, books } = Astro.props;
+
+const slices = await Promise.all(books.map(async (book) => {
+  const pages = (await fetchGoogleBooksData(book.googleBooksId))?.pageCount || 300;
+  const cover = coverOf(book);
+  // Hauteur un peu différente d'un livre à l'autre, mais stable d'un build à l'autre
+  const seed = [...book.title].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 9973, 7);
+  return { book, height: 86 + (seed % 7) * 2, color: cover.color, src: coverSrc(cover, 540), width: Math.round(Math.min(68, Math.max(34, pages / 8))) };
+}));
+---
+
+<div class="scene">
+<img src="/etagere.webp" alt="" width="2200" height="943" fetchpriority="high" class="wood" />
+<div class="shelf mx-auto max-w-6xl px-4 md:px-6">
+  <a href={bookUrl(front)} tabindex="-1" aria-hidden="true" class="front">
+    <Cover book={front} width={267} priority morph />
+  </a>
+  <!-- Raccourci visuel : ces livres sont listés plus bas et dans la bibliothèque, avec de vrais liens -->
+  <div class="slices" aria-hidden="true">
+    <div class="track">
+    {slices.map(({ book, color, src, width, height }) => (
+      <a href={bookUrl(book)} tabindex="-1" title={`${book.title}, ${book.authors.join(', ')}`} class="slice" style={`background:${color};--w:${width}px;height:${height}%`}>
+        {src && <img src={src} alt="" decoding="async" />}
+      </a>
+    ))}
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+  // Garde les livres qui tiennent en entier sur l'étagère. Au survol, tout se règle en CSS :
+  // le livre se déplie et les autres se serrent, à gauche comme à droite.
+  function fit() {
+    for (const slices of document.querySelectorAll<HTMLElement>('.slices')) {
+      const shelf = slices.parentElement!;
+      const style = getComputedStyle(shelf);
+      let room = shelf.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+        - shelf.querySelector<HTMLElement>('.front')!.offsetWidth - parseFloat(style.columnGap);
+      for (const book of slices.querySelectorAll<HTMLElement>('.slice')) {
+        room -= parseFloat(book.style.getPropertyValue('--w')) + 1;
+        book.hidden = room < -1;
+      }
+      slices.dataset.ready = '';
+    }
+  }
+  document.addEventListener('astro:page-load', fit);
+  window.addEventListener('resize', fit);
+</script>
+
+<style>
+  /* Proportions mesurées sur la photo : le plateau est à 17 % du bas, l'image fait 2,33 fois sa hauteur */
+  .scene {
+    --h: 230px;
+    --cover: calc(var(--h) / 1.5);
+    --photo: calc(var(--h) * 1.46);
+    position: relative;
+    height: var(--photo);
+  }
+  .wood {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: calc(var(--photo) * 2.33);
+    height: 100%;
+    margin: 0 auto;
+    object-fit: cover;
+    object-position: 30% 50%;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 14%, #000 92%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 14%, #000 92%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .shelf { position: absolute; inset: auto 0 17.2%; display: flex; align-items: flex-end; gap: 4px; }
+  .front { position: relative; z-index: 1; flex: none; width: var(--cover); }
+  /* Avant le script, les livres en trop passent sur une deuxième ligne masquée */
+  .slices { flex: 0 1 auto; min-width: 0; height: var(--h); overflow: hidden; }
+  .track { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-start; height: var(--h); column-gap: 1px; row-gap: 60px; }
+  .track::before { content: ''; height: var(--h); margin-right: -1px; }
+  .slices[data-ready] { overflow: visible; }
+  .slices[data-ready] .track { flex-wrap: nowrap; }
+  /* Ombre portée sur le plateau */
+  .front::after, .slices[data-ready] .track::after {
+    content: '';
+    position: absolute;
+    inset: calc(100% - 2px) -6px auto;
+    height: 14px;
+    background: radial-gradient(ellipse 50% 100% at 50% 0, rgba(0,0,0,.85) 60%, transparent);
+    pointer-events: none;
+  }
+  .slice {
+    position: relative;
+    flex: 0 1 auto;
+    width: var(--w);
+    min-width: 0;
+    overflow: hidden;
+    transition: width .6s cubic-bezier(.25, .8, .3, 1);
+  }
+  .slice[hidden] { display: none; }
+  /* L'image garde la taille d'une couverture entière : la tranche n'en montre que le milieu */
+  .slice img {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: var(--cover);
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    transform: translateX(-50%);
+    filter: brightness(.66) sepia(.12);
+    transition: filter .3s;
+  }
+  /* Arêtes du dos, éclairées par la gauche comme le bois */
+  .slice::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,.5), rgba(255,236,210,.1) 3px, transparent 9px, transparent calc(100% - 9px), rgba(0,0,0,.55));
+  }
+  @media (hover: hover) {
+    .slice:hover { width: var(--cover); flex-shrink: 0; }
+    .slice:hover img { filter: none; }
+  }
+  @media (min-width: 768px) { .scene { --h: 320px; } }
+  @media (min-width: 1024px) { .scene { --h: 390px; } }
+</style>
