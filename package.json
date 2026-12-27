@@ -28,6 +28,7 @@
   "devDependencies": {
     "@types/alpinejs": "^3.13.11",
     "@types/node": "^22.13.1",
+    "lightningcss": "1.29.1",
     "puppeteer-core": "^25.3.0",
     "sharp": "^0.35.3"
   }
