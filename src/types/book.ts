@@ -6,6 +6,8 @@ export interface Book {
   babelioBookId?: string;
   /** Seulement si Google Books ne le donne pas, ou donne celui d'une autre édition */
   isbn?: string;
+  /** Seulement si ni le titre ni Babelio n'indiquent la série */
+  series?: { name: string; volume: number };
   status: BookStatus;
   genres?: string[];
   progress?: number;

@@ -15,6 +15,7 @@ critique personnelle et métadonnées de chaque livre.
 - [Bibliothèque](https://lectures.yoandev.co/bibliotheque/) : tous les livres lus, avec recherche et filtres
 - [À lire](https://lectures.yoandev.co/a-lire/) : la pile à lire
 - [Statistiques](https://lectures.yoandev.co/stats/) : rythme de lecture, top auteurs et genres
+- [Séries](https://lectures.yoandev.co/series/) : les sagas, tome par tome
 - [Auteurs](https://lectures.yoandev.co/auteurs/) : index des auteurs lus
 - [Genres](https://lectures.yoandev.co/genres/) : index des genres
 - [Éditeurs](https://lectures.yoandev.co/editeurs/) : index des éditeurs

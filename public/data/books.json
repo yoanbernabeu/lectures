@@ -17,7 +17,11 @@
         "Becky Chambers"
       ],
       "description": "<p>Omphale et Dex quittent la nature sauvage et arrivent sur les terres humaines.<b><br>À chaque étape, le robot prend conscience que sa tâche sera bien plus compliquée qu’il ne le pensait.</b><br><br>À sa question « de quoi avez-vous besoin ? », il y a tant de réponses, et souvent aucune.<br>Le simple fait de venir la poser ne change-t-il pas la paix que l’humanité a su trouver ?</p> <p>Au fil de cette déambulation, l’amitié entre Dex et Omphale ne faiblit pas, au point même de supplanter mission et frustrations.</p> <p>« La vision optimiste d’un monde fertile et beau qui s’est reconstruit après avoir frôlé la catastrophe. L’explorer aux côtés des deux personnages principaux est une expérience fascinante et délicieuse. » - <b>Martha Wells</b><br>« <i><b>Un psaume pour les recyclés sauvages</b></i> est un roman sur soi et sur les autres. Même lorsqu’on a vaincu des obstacles insurmontables, on peut manquer de quelque chose. » -<b> Lucie Ronfaut, <i>Numérama</i></b></p>",
-      "babelioBookId": "1497040"
+      "babelioBookId": "1497040",
+      "series": {
+        "name": "Histoires de moine et de robot",
+        "volume": 2
+      }
     },
     {
       "id": "2",
@@ -38,7 +42,11 @@
         "Becky Chambers"
       ],
       "description": "<p> <b>Voilà des siècles, les robots de Panga ont accédé à la conscience et lâché leurs outils ; voilà des siècles, ils sont partis ensemble dans la forêt, et nul ne les a jamais revus ; voilà des siècles qu’ils se sont fondus dans les mythes de l’humanité.</b> </p> <p>Un jour, la vie de Dex, moine de thé, est bouleversée par l’arrivée d’un robot qui, fidèle à une très vieille promesse, vient prendre des nouvelles. Il a une question à poser, et ne rejoindra les siens qu’une fois satisfait de la réponse.<br><br><b>La question : « De quoi les gens ont-ils besoin ? »</b><br>Mais la réponse dépend de la personne à qui on parle et de comment on pose la question.<br><br>La nouvelle série de <b>Becky Chambers</b> s’interroge : Dans un monde où les gens ne manquent de rien, à quoi sert d’avoir toujours plus ?</p> <p>« La vision optimiste d’un monde fertile et beau qui s’est reconstruit après avoir frôlé la catastrophe. L’explorer aux côtés des deux personnages principaux est une expérience fascinante et délicieuse. » - <b>Martha Wells</b></p>",
-      "babelioBookId": "1409270"
+      "babelioBookId": "1409270",
+      "series": {
+        "name": "Histoires de moine et de robot",
+        "volume": 1
+      }
     },
     {
       "id": "3",
@@ -359,7 +367,11 @@
         "dystopie",
         "post-apo",
         "roman"
-      ]
+      ],
+      "series": {
+        "name": "Métro",
+        "volume": 1
+      }
     },
     {
       "id": "22",
@@ -506,7 +518,11 @@
         "sci-fi",
         "space-opera",
         "roman"
-      ]
+      ],
+      "series": {
+        "name": "Les Cantos d'Hypérion",
+        "volume": 5
+      }
     },
     {
       "id": "33",
@@ -526,7 +542,11 @@
         "sci-fi",
         "space-opera",
         "roman"
-      ]
+      ],
+      "series": {
+        "name": "Les Cantos d'Hypérion",
+        "volume": 6
+      }
     },
     {
       "id": "36",
@@ -548,7 +568,11 @@
         "space-opera",
         "roman"
       ],
-      "startDate": "2024-09-30"
+      "startDate": "2024-09-30",
+      "series": {
+        "name": "Les Voyageurs",
+        "volume": 3
+      }
     },
     {
       "id": "37",
@@ -863,7 +887,11 @@
         "space-opera",
         "roman"
       ],
-      "startDate": "2024-08-30"
+      "startDate": "2024-08-30",
+      "series": {
+        "name": "Les Voyageurs",
+        "volume": 1
+      }
     },
     {
       "id": "76dd3e25-d936-4d80-9b8b-012a7ac6e77b",
@@ -930,7 +958,11 @@
         "dystopie",
         "post-apo",
         "roman"
-      ]
+      ],
+      "series": {
+        "name": "Métro",
+        "volume": 2
+      }
     },
     {
       "id": "b439ec01-7084-4147-a6e9-ab61af349836",
@@ -1128,7 +1160,11 @@
         "sci-fi",
         "dystopie",
         "roman"
-      ]
+      ],
+      "series": {
+        "name": "La Parabole",
+        "volume": 1
+      }
     },
     {
       "id": "1628e5aa-5a31-4b0d-8145-c3d2ae8656c2",
@@ -1150,7 +1186,11 @@
         "sci-fi",
         "dystopie",
         "roman"
-      ]
+      ],
+      "series": {
+        "name": "La Parabole",
+        "volume": 2
+      }
     },
     {
       "id": "97b63d3e-3ecc-439e-affe-7f5e66d779c4",
@@ -1415,7 +1455,11 @@
       ],
       "imageUrl": "https://books.google.com/books/publisher/content?id=oWKpDQAAQBAJ&printsec=frontcover&img=1&zoom=6&edge=curl&imgtk=AFLRE704kIkMkrZyXQQcacxLy36rtxF3YflAfJywZYvPJnSgg-ZpK9W4wrOk9-1nwmMiQdMAyDK5_u3vOh33tz4Nx3M_mFDEhQN1lm4g_8LJRRxygasV97jSkqaflXkDF2si5MdqmBVo&source=gbs_api",
       "description": "<p>Les gens ont besoin de héros, expliqua Homère. Ils ont besoin de mythes. Ils ont besoin de voir la beauté chez les autres pour rester eux-mêmes humains. Qu’est-ce que je vais leur raconter ? Eh bien... une légende. Celle d’Artyom. Un gars lambda, comme chacun d’entre eux, qui vivait dans une station excentrée : VDNKh. Je leur raconterai l’histoire de ce garçon qui traverse tout le métro, qui s’endurcit au combat, qui devient un héros et sauve l’humanité. Voilà l’histoire qui leur plaira. Parce qu’elle parle de chacun d’entre eux. Parce qu’elle est belle et simple.</p> <p> 2035. Station VDNKh. </p> <p>Artyom y est retourné vivre. C’est un héros brisé, obsédé par l’idée que c’est à la surface qu’est le salut de l’humanité. Les Noirs anéantis, un souvenir le taraude, celui de la voix qu'il a entendue sur une radio militaire, deux ans plus tôt, quand il était au sommet de la tour Ostankino avec les stalkers. Aussi, depuis son retour, remonte-t-il quotidiennement à la surface, escalade des gratte-ciel en ruines, pour tenter d'entrer en contact avec d'autres survivants. Tenu pour fou, la risée de certains, Artyom sombre peu à peu jusqu'à ce que l'arrivée d'Homère bouleverse la situation : le vieil homme qui n’a de cesse que d’écrire son Histoire du métro, prétend en effet que des contacts radio ont déjà été établis avec d'autres enclaves...</p> <p>Ce nouvel opus de la saga traduite en plus de trente langues, adaptée en jeux vidéo et dont l'univers étendu compte pas moins de 60 romans écrits par des auteurs russes et européens, est le point de convergence de toutes les trames narratives mises en place par l'auteur que ce soit dans ses romans ou dans leurs extensions ludiques. Il peut toutefois être lu indépendamment.</p>",
-      "startDate": "2025-09-20"
+      "startDate": "2025-09-20",
+      "series": {
+        "name": "Métro",
+        "volume": 3
+      }
     },
     {
       "id": "673fc49f-c6bc-420f-9a8a-b925443f9e79",
@@ -1520,7 +1564,11 @@
       ],
       "imageUrl": "https://books.google.com/books/publisher/content?id=XVbADgAAQBAJ&printsec=frontcover&img=1&zoom=6&edge=curl&imgtk=AFLRE70q8x1PjANe7xOauKUAUj9pPBxM5BhO403YP19LKEmiTRzi9-W5kFZRrGxNsof896twLHnc_PUMQU2P-hZjnOqUJLALlAqhSgZRpsmGE2CrgyGRbEvGqXRPbcSSnXtqXVrhMNCE&source=gbs_api",
       "description": "<p> Deuxième volume des « Voyageurs », série lauréate du prestigieux prix Hugo, Libration confirme Becky Chambers à l’avant-garde d’un renouveau de la science-fiction, intimiste et pleine d’espoir. </p> <p>Lovelace, intelligence artificielle née à bord du Voyageur à la fin de L’Espace d’un an, accepte de se transférer à bord d’un corps synthétique. Devenir humaine, une chance ? Pas pour elle : les limitations de la chair l’étouffent. Champ de vision ridiculement restreint, pas d’accès au réseau, réactions physiologiques incontrôlables...<br>À ses côtés, Poivre, mécano, l’aide de son mieux. Ancienne enfant esclave libérée par miracle, grandie seule sur une planète ravagée, elle aussi a dû lutter pour accéder pleinement à l’humanité et se construire une vie, sinon ordinaire, du moins normale.<br>Libration – nom d’un point de l’espace en équilibre entre deux astres, zone de stabilité mouvante qui accompagne les planètes dans leur danse – raconte l’histoire de ces deux femmes. Chacune à sa façon s’arrache à une vie liminale pour se tailler une identité, conquérir l’indispensable : la dignité.</p> <p>« Avec une approche résolument optimiste, Becky Chambers véhicule un message futuriste de bienveillance. Cette trilogie est précieuse. » Numerama</p>",
-      "startDate": "2024-09-11"
+      "startDate": "2024-09-11",
+      "series": {
+        "name": "Les Voyageurs",
+        "volume": 2
+      }
     },
     {
       "id": "9a7c71b0-6790-468f-8426-e4e331755842",

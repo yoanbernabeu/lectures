@@ -1,6 +1,7 @@
 import { allBooks, bookUrl, coverOf, coverSrc, isRead, reviewOf } from '../utils/books';
 import { fetchGoogleBooksData } from '../utils/googleBooks';
 import { genreKeywords } from '../utils/genres';
+import { seriesOf } from '../utils/series';
 import type { SearchEntry } from '../scripts/search';
 
 // Index de la recherche globale, chargé à la première ouverture seulement
@@ -11,6 +12,7 @@ export async function GET() {
       title: book.title,
       authors: (book.authors ?? []).join(', '),
       genres: genreKeywords(book.genres),
+      series: seriesOf(book)?.name ?? '',
       publisher: (await fetchGoogleBooksData(book.googleBooksId))?.publisher ?? '',
       review: reviewOf(book),
       url: bookUrl(book),

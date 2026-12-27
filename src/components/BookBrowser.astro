@@ -1,7 +1,8 @@
 ---
 /** Grille de livres avec recherche, filtres et tri. État synchronisé dans l'URL (?q=…&filtre=…&genre=…&tri=…). */
 import type { Book } from '../types/book';
-import { reviewOf } from '../utils/books';
+import { excerpt, reviewOf, splitVerdict } from '../utils/books';
+import { seriesOf } from '../utils/series';
 import { genreKeywords, genreLabel } from '../utils/genres';
 import { fetchGoogleBooksData } from '../utils/googleBooks';
 import BookCard from './BookCard.astro';
@@ -20,6 +21,8 @@ const genres = [...genreCount].sort((a, b) => b[1] - a[1]);
 const items = await Promise.all(books.map(async book => ({
   book,
   publisher: (await fetchGoogleBooksData(book.googleBooksId))?.publisher ?? '',
+  // Affichée quand le filtre « Avec une critique » est actif
+  verdict: splitVerdict(reviewOf(book)).verdict ?? excerpt(reviewOf(book), 120),
   tags: filters.filter(f => f.test(book)).map(f => f.id).join(' '),
 })));
 const field = 'rounded-full border border-ink-600 bg-ink-800/70 px-4 py-2.5 text-[15px] text-ink-50 placeholder:text-ink-300 transition-colors hover:border-ink-500 focus:border-amber/60';
@@ -44,7 +47,7 @@ const field = 'rounded-full border border-ink-600 bg-ink-800/70 px-4 py-2.5 text
       <fieldset class="flex w-full flex-wrap gap-x-6 gap-y-2 pt-1 text-[15px]">
         <legend class="sr-only">Afficher</legend>
         {[{ id: '', label: 'Tout', test: () => true }, ...filters].map(({ id, label, test }) => (
-          <label class="cursor-pointer text-ink-200 hover:text-ink-50 transition-colors has-[:checked]:text-amber has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-amber">
+          <label class="cursor-pointer text-ink-200 hover:text-ink-50 transition-colors has-[:checked]:text-amber has-[:checked]:underline has-[:checked]:decoration-1 has-[:checked]:underline-offset-[6px] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-amber">
             <input type="radio" name="filtre" value={id} checked={id === ''} class="sr-only" />
             {label} <span class="text-ink-300">{books.filter(test).length}</span>
           </label>
@@ -55,24 +58,30 @@ const field = 'rounded-full border border-ink-600 bg-ink-800/70 px-4 py-2.5 text
 
   <p data-count role="status" class="mb-6 mt-8 text-[15px] text-ink-300">{books.length} livres</p>
   <div data-grid class="book-grid">
-    {items.map(({ book, publisher, tags }, i) => (
+    {items.map(({ book, publisher, verdict, tags }, i) => (
       <div
         data-item
         data-title={book.title}
         data-authors={(book.authors ?? []).join(', ')}
         data-genres={(book.genres ?? []).join(' ')}
         data-keywords={genreKeywords(book.genres)}
+        data-series={seriesOf(book)?.name ?? ''}
         data-publisher={publisher}
         data-review={reviewOf(book)}
         data-rating={book.rating ?? 0}
         data-tags={tags}
       >
         <BookCard book={book} priority={i < 6} />
+        {verdict && <p data-verdict class="mt-3 font-display text-[17px] italic leading-snug text-amber">{verdict}</p>}
       </div>
     ))}
   </div>
   <button type="button" data-reset hidden class="text-link">Effacer les filtres</button>
 </div>
+
+<style>
+  [data-browser]:not([data-filter='critiques']) [data-verdict] { display: none; }
+</style>
 
 <script>
   import { indexEntry, search } from '../scripts/search';
@@ -89,7 +98,7 @@ const field = 'rounded-full border border-ink-600 bg-ink-800/70 px-4 py-2.5 text
     const index = items.map(el => ({
       ...indexEntry({
         title: el.dataset.title!, authors: el.dataset.authors!, genres: el.dataset.keywords!,
-        publisher: el.dataset.publisher!, review: el.dataset.review!,
+        series: el.dataset.series!, publisher: el.dataset.publisher!, review: el.dataset.review!,
       }),
       item: el,
     }));
@@ -111,10 +120,11 @@ const field = 'rounded-full border border-ink-600 bg-ink-800/70 px-4 py-2.5 text
         (!tag || el.dataset.tags!.split(' ').includes(tag))
         && (!genre || el.dataset.genres!.split(' ').includes(genre)));
       if (compare[sort]) found.sort(compare[sort]);
+      root.dataset.filter = tag;
       grid.replaceChildren(...found);
 
       count.textContent = found.length
-        ? `${found.length} livre${found.length > 1 ? 's' : ''}`
+        ? `${found.length} livre${found.length > 1 ? 's' : ''}${found.length < items.length ? ` sur ${items.length}` : ''}`
         : 'Aucun livre ne correspond à ces critères.';
       reset.hidden = found.length > 0;
 

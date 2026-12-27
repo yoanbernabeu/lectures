@@ -8,9 +8,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run build` — builds the static site to `./dist/` (runs `prebuild` data validation first)
 - `npm run preview` — serves the built site locally
 - `npm run validate` — validates `public/data/books.json` (required fields, status, slug collisions, genre taxonomy, date/progress/rating coherence); also run automatically before every build
-- `npm run refresh` — **the one command to run after adding/updating books**: chains `cache:refresh`, `covers:refresh`, `og:generate`, `validate`
+- `npm run refresh` — **the one command to run after adding/updating books**: chains `cache:refresh`, `series:refresh`, `covers:refresh`, `og:generate`, `validate`
+- `npm run series:refresh` — refreshes `src/data/babelio-series.json` (Babelio titles that carry a volume number, 4 shelf requests). Without a Babelio session it keeps the existing file
 - `npm run covers:refresh` — refreshes `src/data/covers.json` (best remote cover URL + dark colour derived from it; only new/changed books, `-- --force` for all). Tries Google Books, then Amazon/bookshops by ISBN, then `imageUrl`. If a cover is wrong or missing, set `isbn` on the book in `books.json` and rerun
-- `npm run cache:refresh` — refreshes `src/data/google-books-cache.json` from Google Books / OpenLibrary / Babelio (only missing entries; `cache:refresh:force` refetches everything). Reads `GOOGLE_BOOKS_API_KEY` from `.env` (gitignored) for a dedicated Google quota
+- `npm run cache:refresh` — refreshes `src/data/google-books-cache.json` from Google Books / OpenLibrary / Babelio (only missing entries; `cache:refresh:force` refetches everything). Reads `GOOGLE_BOOKS_API_KEY` from `.env.local` or `.env` (both gitignored, `.env.local` wins) for a dedicated Google quota
 - `npm run og:generate` — regenerates the OpenGraph images in `public/og/` (only missing/outdated ones, tracked by `public/og/manifest.json`; `-- --force` for all, `-- --only=<pattern>` to filter). Requires local Google Chrome; images are committed
 - `npx astro check` — type/template check (runs in CI)
 
@@ -29,11 +30,12 @@ Static personal reading journal ("lectures.yoandev.co"), built with **Astro 5 + 
 
 ### Routes
 
-- `src/pages/index.astro` — editorial home built from the latest reviews (lead, two features, a list), then recent reads without a review, then favourites. Old `/?filtre=…&q=…` links redirect to the pages below.
+- `src/pages/index.astro` — editorial home: a shelf (`Shelf.astro`, latest review facing out, previous reads as slices of their cover, wider for longer books, unfolding on hover, standing on the generated photo `public/etagere.webp`), then the latest reviews (lead, two features, then blocks), one rotating favourite, and all dated reads month by month. Logic in `src/utils/home.ts`. Old `/?filtre=…&q=…` links redirect to the pages below.
 - `src/pages/bibliotheque.astro` — read/reading books with filters. `src/pages/a-lire.astro` — the to-read pile, kept separate everywhere (`BookSections.astro` on taxonomy pages, excluded from stats rankings).
 - `src/pages/book/[slug].astro` — canonical per-book page (`slugify(title)`); rich JSON-LD (`Book` with isbn/publisher/pages + `Review`, `BreadcrumbList`), per-book OG image.
 - `src/pages/book/[id].astro` — legacy redirect route (meta refresh + noindex, excluded from sitemap).
 - `src/pages/{auteurs,genres,editeurs}.astro` + `src/pages/{auteur,genre,editeur}/[slug].astro` — taxonomy indexes and detail pages (`src/utils/taxonomies.ts`).
+- `src/pages/series.astro` + `src/pages/serie/[slug].astro` — series with at least two volumes in the library, also shown on each book page. `src/utils/series.ts` finds the series in this order: optional `series: { name, volume }` in `books.json`, the site title (`, tome 2 :`, `(Tome 2) -`, `T2 :`…), the Babelio title in `src/data/babelio-series.json`. Only set `series` by hand when the other two say nothing.
 - `src/pages/stats.astro` — reading stats (timeline, monthly heatmap, top authors/genres). Books without `endDate` are excluded from time-based stats.
 - `src/pages/404.astro` — custom 404.
 - `src/pages/rss.xml.ts` — RSS feed of finished books (latest first, review as description).

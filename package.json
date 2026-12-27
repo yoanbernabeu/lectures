@@ -10,10 +10,11 @@
     "preview": "astro preview",
     "astro": "astro",
     "og:generate": "node scripts/generate-og.mjs",
-    "refresh": "npm run cache:refresh && npm run covers:refresh && npm run og:generate && npm run validate",
+    "refresh": "npm run cache:refresh && npm run series:refresh && npm run covers:refresh && npm run og:generate && npm run validate",
+    "series:refresh": "node scripts/refresh-series.mjs",
     "covers:refresh": "node scripts/refresh-covers.mjs",
-    "cache:refresh": "node --env-file-if-exists=.env scripts/refresh-cache.mjs",
-    "cache:refresh:force": "node --env-file-if-exists=.env scripts/refresh-cache.mjs --force"
+    "cache:refresh": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/refresh-cache.mjs",
+    "cache:refresh:force": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/refresh-cache.mjs --force"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",

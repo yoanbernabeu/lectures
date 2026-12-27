@@ -70,6 +70,9 @@ for (const book of books) {
     }
   }
 
+  if (book.series && !(book.series.name && Number.isInteger(book.series.volume))) {
+    errors.push(`${label} : series attend un name et un volume entier`);
+  }
   if (typeof book.progress === 'number' && book.status !== 'reading') {
     errors.push(`${label} : "progress" présent hors statut reading`);
   }

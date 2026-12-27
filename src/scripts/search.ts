@@ -3,6 +3,7 @@ export interface SearchEntry {
   title: string;
   authors: string;
   genres: string;
+  series: string;
   publisher: string;
   review: string;
   url: string;
@@ -67,12 +68,13 @@ function matchWord(token: string, word: string, fuzzy: boolean) {
 type Field = { words: string[]; weight: number; fuzzy: boolean };
 export type Indexed<T> = { item: T; fields: Field[] };
 
-export function indexEntry<T extends Pick<SearchEntry, 'title' | 'authors' | 'genres' | 'publisher' | 'review'>>(item: T): Indexed<T> {
+export function indexEntry<T extends Pick<SearchEntry, 'title' | 'authors' | 'genres' | 'series' | 'publisher' | 'review'>>(item: T): Indexed<T> {
   return {
     item,
     fields: [
       { words: words(item.title), weight: 10, fuzzy: true },
       { words: words(item.authors), weight: 8, fuzzy: true },
+      { words: words(item.series), weight: 7, fuzzy: true },
       { words: words(item.genres), weight: 5, fuzzy: true },
       { words: words(item.publisher), weight: 3, fuzzy: true },
       { words: words(item.review), weight: 2, fuzzy: false },

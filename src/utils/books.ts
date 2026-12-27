@@ -25,7 +25,8 @@ export function stripHtml(s?: string | null) {
   return (s ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-export const reviewOf = (book: Book) => stripHtml(book.comment);
+/** Critique en texte brut, avec des espaces insécables avant la ponctuation double. */
+export const reviewOf = (book: Book) => stripHtml(book.comment).replace(/ (?=[:;!?»])/g, '\u00a0');
 
 const addedOrder = new Map(allBooks.map((book, i) => [book, i]));
 

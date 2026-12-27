@@ -1,0 +1,63 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Cover from '../../components/Cover.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Stars from '../../components/Stars.astro';
+import { bookUrl, countLabel, excerpt, formatDate, isRead, reviewOf, splitVerdict } from '../../utils/books';
+import { allSeries, seriesOf, seriesUrl } from '../../utils/series';
+import type { Series } from '../../utils/series';
+import { slugify } from '../../utils/slugify';
+
+export function getStaticPaths() {
+  return allSeries.map(series => ({ params: { slug: series.slug }, props: { series } }));
+}
+
+const { series } = Astro.props as { series: Series };
+const author = series.books[0].authors[0];
+const title = `${series.name} · Lectures · YoanDev`;
+const description = `${series.name}, de ${author} : ${countLabel(series.books)}, dans l'ordre des tomes.`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BookSeries',
+  name: series.name,
+  url: `https://lectures.yoandev.co${seriesUrl(series)}`,
+  author: { '@type': 'Person', name: author },
+  hasPart: series.books.map(book => ({
+    '@type': 'Book', name: book.title, position: seriesOf(book)!.volume, url: `https://lectures.yoandev.co${bookUrl(book)}`,
+  })),
+};
+---
+
+<Layout title={title} description={description} type="index">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <div class="mx-auto max-w-6xl px-4 md:px-6">
+    <PageHeader title={series.name} back={{ href: '/series/', label: 'Toutes les séries' }}>
+      <a href={`/auteur/${slugify(author)}/`} class="text-link !text-lg">{author}</a>, {countLabel(series.books)}
+    </PageHeader>
+    <ol class="border-t border-ink-50/10">
+      {series.books.map((book, i) => {
+        const tome = seriesOf(book)!;
+        const { verdict, rest } = splitVerdict(reviewOf(book));
+        return (
+          <li class="group relative grid grid-cols-[96px,1fr] gap-x-6 border-b border-ink-50/10 py-10 md:grid-cols-[160px,1fr] md:gap-x-16">
+            <Cover book={book} width={160} priority={i < 2} morph class="self-start transition duration-500 ease-out group-hover:-translate-y-1 group-hover:shadow-book-hover" />
+            <div class="self-center">
+              <p class="text-[15px] text-ink-300">Tome {tome.volume}</p>
+              <h2 class="mt-1 font-display text-2xl leading-tight tracking-display text-ink-50 transition-colors duration-300 group-hover:text-amber md:text-4xl">
+                <a href={bookUrl(book)} data-astro-prefetch="hover" class="card-link">{tome.title || book.title}</a>
+              </h2>
+              <p class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-ink-200">
+                <Stars rating={book.rating} />
+                {!isRead(book) && <span>Dans la pile à lire</span>}
+                {book.status === 'reading' && <span>En cours</span>}
+                {book.abandoned && <span>Abandonné</span>}
+                {!book.abandoned && book.endDate && <time datetime={book.endDate}>lu en {formatDate(book.endDate, { month: 'long', year: 'numeric' })}</time>}
+              </p>
+              {(verdict || rest) && <p class="review mt-4 max-w-[62ch] text-[17px] text-ink-100">{verdict ?? excerpt(rest, 160)}</p>}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</Layout>
