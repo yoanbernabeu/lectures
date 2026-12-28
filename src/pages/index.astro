@@ -1,27 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Cover from '../components/Cover.astro';
-import Shelf from '../components/Shelf.astro';
+import CoverGlow from '../components/CoverGlow.astro';
 import Stars from '../components/Stars.astro';
-import { allBooks, bookUrl, excerpt, formatDate, readBooks, reviewOf, splitVerdict, toReadBooks } from '../utils/books';
-import { groupBySeries, lastMonths, pickFavorite } from '../utils/home';
-import { seriesOf, seriesPageOf, seriesUrl } from '../utils/series';
+import { allBooks, bookUrl, coverOf, excerpt, formatDate, readBooks, reviewOf, splitVerdict, toReadBooks } from '../utils/books';
+import { lastMonths, pickFavorite } from '../utils/home';
 
 const reviewed = readBooks.filter(b => b.status === 'finished' && reviewOf(b));
 const [lead, ...others] = reviewed;
 const leadText = splitVerdict(lead ? reviewOf(lead) : '');
 // Tout est déduit de books.json : la phrase mise en titre est la première du champ `comment`
-const groups = groupBySeries(others);
-const major = groups.filter(g => !g.series).slice(0, 2).map(g => g.books[0]);
-const recent = groups.filter(g => !major.includes(g.books[0])).slice(0, 3);
+const recent = others.slice(0, 6);
 
 const reading = readBooks.filter(b => b.status === 'reading');
 const finished = readBooks.filter(b => b.status === 'finished');
 const months = lastMonths(finished, 12);
-/** Au-delà, un « +2 » remplace les livres en trop */
-const MAX_STACK = 5;
+/** Sur mobile, le journal s'arrête aux mois les plus récents */
+const MOBILE_MONTHS = 6;
 const favorites = readBooks.filter(b => b.favorite);
-const favorite = pickFavorite(favorites, finished.length, [lead, ...major, ...recent.flatMap(g => g.books)]);
+const favorite = pickFavorite(favorites, finished.length, [lead, ...recent]);
 const favoriteText = splitVerdict(favorite ? reviewOf(favorite) : '');
 
 const title = 'Lectures · YoanDev';
@@ -56,15 +53,16 @@ const jsonLd = {
 
   {lead && (
     <article class="relative isolate">
+      <CoverGlow color={coverOf(lead).color} />
       <div class="mx-auto max-w-6xl px-4 md:px-6">
         <h1 class="sr-only">Lectures, le journal de lecture de Yoan Bernabeu</h1>
-      </div>
-      <Shelf front={lead} books={finished.filter(b => b !== lead && b.endDate).slice(0, 24)} />
-      <div class="mx-auto max-w-6xl px-4 md:px-6">
-        <div class="grid gap-x-16 gap-y-8 pb-16 pt-6 md:pb-24 lg:grid-cols-2">
+        <div class="grid gap-x-16 gap-y-8 pb-16 pt-10 md:grid-cols-[1fr,280px] md:pb-24 md:pt-16 lg:grid-cols-[1fr,360px] lg:gap-x-20">
+          <a href={bookUrl(lead)} tabindex="-1" aria-hidden="true" class="group w-52 self-start md:order-2 md:w-full">
+            <Cover book={lead} width={360} priority morph class="transition duration-700 ease-out group-hover:-translate-y-1 group-hover:shadow-book-hover" />
+          </a>
           <div>
             {leadText.verdict && (
-              <p class="verdict text-[40px] leading-[1.04] text-ink-50 md:text-[56px]">{leadText.verdict}</p>
+              <p class="verdict text-[40px] leading-[1.04] text-ink-50 md:text-[56px] lg:text-[68px]">{leadText.verdict}</p>
             )}
             <h2 class="mt-6 font-display text-2xl italic tracking-display text-amber md:text-3xl">
               <a href={bookUrl(lead)} class="decoration-1 underline-offset-4 hover:underline">{lead.title}</a>
@@ -74,8 +72,8 @@ const jsonLd = {
               <Stars rating={lead.rating} />
               {lead.endDate && <time datetime={lead.endDate}>lu en {formatDate(lead.endDate, { month: 'long', year: 'numeric' })}</time>}
             </p>
+            {leadText.rest && <p class="review mt-8 max-w-[62ch] text-[19px] text-ink-100">{excerpt(leadText.rest, 700)}</p>}
           </div>
-          <p class="review text-[19px] text-ink-100">{excerpt(leadText.rest, 700)}</p>
         </div>
       </div>
     </article>
@@ -106,7 +104,7 @@ const jsonLd = {
       </div>
 
       <div class="mt-10 grid gap-x-16 gap-y-14 md:grid-cols-2 md:gap-y-20">
-        {major.map(book => {
+        {recent.map(book => {
           const { verdict, rest } = splitVerdict(reviewOf(book));
           return (
             <article class="group relative grid grid-cols-[120px,1fr] gap-x-6 gap-y-6 lg:grid-cols-[190px,1fr] lg:gap-x-8">
@@ -120,51 +118,6 @@ const jsonLd = {
             </article>
           );
         })}
-      </div>
-
-      <div class="mt-16 border-t border-ink-50/10 md:mt-20">
-        {recent.map(({ series, books }) => series ? (
-          <article class="grid gap-x-16 gap-y-8 border-b border-ink-50/10 py-12 lg:grid-cols-[auto,1fr] lg:items-center">
-            <div class="flex gap-3 md:gap-4" aria-hidden="true">
-              {books.map(book => (
-                <a href={bookUrl(book)} tabindex="-1" class="w-full max-w-[140px] lg:w-[140px]">
-                  <Cover book={book} width={140} morph class="transition duration-500 ease-out hover:-translate-y-1 hover:shadow-book-hover" />
-                </a>
-              ))}
-            </div>
-            <div>
-              <h3 class="font-display text-3xl tracking-display text-ink-50 md:text-4xl"><a href={seriesUrl(seriesPageOf(books[0])!)} class="transition-colors hover:text-amber">{series}</a></h3>
-              <p class="mt-1 text-sm text-ink-300">{books[0].authors.join(', ')}</p>
-              <ol class="mt-6 space-y-5">
-                {books.map(book => {
-                  const { verdict, rest } = splitVerdict(reviewOf(book));
-                  const tome = seriesOf(book)!;
-                  return (
-                    <li class="group relative">
-                      <p class="verdict text-xl leading-snug text-ink-50 transition-colors duration-300 group-hover:text-amber md:text-2xl">{verdict ?? excerpt(rest, 120)}</p>
-                      <p class="mt-1 flex flex-wrap items-center gap-x-3 text-sm text-ink-300">
-                        <a href={bookUrl(book)} class="card-link">Tome {tome.volume}{tome.title && <>, <em class="font-display text-base text-ink-100">{tome.title}</em></>}</a>
-                        <Stars rating={book.rating} class="h-3 w-3" />
-                      </p>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          </article>
-        ) : books.map(book => {
-          const { verdict, rest } = splitVerdict(reviewOf(book));
-          return (
-            <article class="group relative grid grid-cols-[96px,1fr] items-center gap-x-6 border-b border-ink-50/10 py-10 md:grid-cols-[140px,1fr] md:gap-x-16">
-              <Cover book={book} width={140} morph class="self-start" />
-              <div>
-                <p class="verdict text-2xl leading-[1.15] text-ink-50 transition-colors duration-300 group-hover:text-amber md:text-[34px]">{verdict ?? excerpt(rest, 120)}</p>
-                <h3 class="mt-3 font-display text-lg italic leading-snug text-amber"><a href={bookUrl(book)} class="card-link">{book.title}</a></h3>
-                <p class="mt-1 flex flex-wrap items-center gap-x-3 text-sm text-ink-300"><span>{book.authors.join(', ')}</span><Stars rating={book.rating} class="h-3 w-3" /></p>
-              </div>
-            </article>
-          );
-        }))}
       </div>
     </section>
 
@@ -192,36 +145,31 @@ const jsonLd = {
           <h2 id="journal" class="font-display text-4xl tracking-tightest text-ink-50 md:text-5xl">Mois par mois</h2>
           <a href="/bibliotheque/" class="text-link">Voir toutes mes lectures</a>
         </div>
-        <!-- Une colonne par mois, un livre par étage. Six mois sur mobile, douze ensuite. -->
-        <ol class="mt-14 grid grid-cols-6 md:grid-cols-12">
+        <!-- Une ligne par mois, du plus récent au plus ancien ; les mois sans lecture sont omis -->
+        <ol class="mt-8 border-t border-ink-50/10">
           {months.map(({ key, books }, i) => {
-            const shown = books.slice(0, MAX_STACK);
-            const hidden = books.length - shown.length;
+            const year = key.slice(0, 4);
+            const newYear = i === 0 || months[i - 1].key.slice(0, 4) !== year;
             return (
-              <li class:list={['flex-col', i < months.length - 6 ? 'hidden md:flex' : 'flex']}>
-                <div class="flex flex-1 flex-col justify-end border-b border-amber/50 px-1 pb-1.5 md:px-1.5">
-                  {hidden > 0 && <p class="mb-2 text-center text-sm text-ink-300">+{hidden}</p>}
-                  <ul class="flex flex-col-reverse gap-1.5">
-                    {shown.map(book => (
-                      <li>
-                        <a href={bookUrl(book)} class="group relative block hover:z-10 focus-visible:z-10">
-                          <Cover book={book} width={84} class="transition duration-300 ease-out group-hover:scale-[1.06] group-hover:shadow-book-hover" />
-                          <span class:list={['pointer-events-none absolute bottom-full mb-3 w-max max-w-[220px] rounded-[2px] bg-ink-700 px-3 py-2 opacity-0 shadow-book transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100', i < months.length / 2 ? 'left-0' : 'right-0']}>
-                            <span class="block font-display text-[15px] leading-snug text-ink-50">{book.title}</span>
-                            <span class="block text-[13px] text-ink-200">{book.authors.join(', ')}</span>
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <h3 class="h-14 pt-3 text-center text-[13px] text-ink-200 md:text-sm">
+              <li class:list={['gap-x-10 gap-y-5 border-b border-ink-50/10 py-6 md:grid-cols-[150px,1fr]', i < MOBILE_MONTHS ? 'grid' : 'hidden md:grid']}>
+                <h3 class="font-display text-2xl leading-tight tracking-display text-ink-50">
                   <time datetime={key}>
-                    {formatDate(`${key}-01`, { month: 'short' })}
-                    <span class={i === 0 || i === months.length - 6 || key.endsWith('-01') ? `block text-ink-300 ${i === months.length - 6 && !key.endsWith('-01') ? 'md:sr-only' : ''}` : 'sr-only'}>{key.slice(0, 4)}</span>
+                    <span class="inline-block first-letter:uppercase">{formatDate(`${key}-01`, { month: 'long' })}</span>
+                    <span class={newYear ? 'text-lg text-ink-300 md:block' : 'sr-only'}>{year}</span>
                   </time>
-                  {books.length === 0 && <span class="sr-only">, aucune lecture terminée</span>}
                 </h3>
+                <ul class="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {books.map(book => (
+                    <li class="group relative flex items-center gap-4">
+                      <Cover book={book} width={56} class="w-14 shrink-0 transition duration-300 ease-out group-hover:-translate-y-0.5" />
+                      <div class="min-w-0">
+                        <a href={bookUrl(book)} class="card-link line-clamp-2 font-display text-[17px] leading-snug text-ink-50 transition-colors group-hover:text-amber">{book.title}</a>
+                        <p class="mt-1 truncate text-sm text-ink-300">{book.authors.join(', ')}</p>
+                        <Stars rating={book.rating} class="h-3 w-3" />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </li>
             );
           })}

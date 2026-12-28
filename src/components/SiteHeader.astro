@@ -8,7 +8,8 @@ const navItems = [
 ];
 ---
 
-<header class="mx-auto grid max-w-6xl grid-cols-[1fr,auto] items-center gap-x-5 gap-y-3 px-4 py-4 lg:gap-x-8 md:grid-cols-[auto,1fr,auto] md:px-6 md:py-5">
+<!-- Aligné sur la ligne de base : le logo et les liens n'ont pas la même taille de texte -->
+<header class="mx-auto grid max-w-6xl grid-cols-[1fr,auto] items-baseline gap-x-5 gap-y-3 px-4 py-4 lg:gap-x-8 md:grid-cols-[auto,1fr,auto] md:px-6 md:py-5">
   <a href="/" class="font-display-wonk text-[26px] italic leading-none tracking-display text-amber" aria-label="Lectures, accueil">
     Lectures
   </a>
@@ -22,7 +23,7 @@ const navItems = [
     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="10.5" cy="10.5" r="6.5" /><path d="m20 20-4.8-4.8" />
     </svg>
-    Rechercher
+    <span class="self-baseline">Rechercher</span>
     <kbd class="hidden font-sans text-[13px] text-ink-300 lg:inline" data-search-shortcut>Ctrl K</kbd>
   </button>
 

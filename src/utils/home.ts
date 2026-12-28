@@ -1,38 +1,16 @@
 import type { Book } from '../types/book';
-import { formatDate, reviewOf } from './books';
-import { byVolume, seriesKey, seriesOf } from './series';
+import { reviewOf } from './books';
 
-export interface ReviewGroup {
-  /** Nom de la série, ou null pour un livre seul */
-  series: string | null;
-  books: Book[];
-}
-
-/** Réunit les tomes d'une même série (dans l'ordre des tomes), à la place du plus récent. */
-export function groupBySeries(books: Book[]): ReviewGroup[] {
-  const groups = new Map<string, ReviewGroup>();
-  for (const book of books) {
-    const key = seriesKey(book) ?? book.id;
-    const group = groups.get(key);
-    if (group) group.books.push(book);
-    else groups.set(key, { series: seriesOf(book)?.name ?? null, books: [book] });
-  }
-  return [...groups.values()].map(({ series, books }) =>
-    books.length > 1
-      ? { series, books: books.sort(byVolume) }
-      : { series: null, books });
-}
-
-/** Les `count` mois qui finissent par celui de la dernière lecture, dans l'ordre, mois sans lecture compris. */
+/** Les `count` mois qui finissent par celui de la dernière lecture, du plus récent au plus ancien, sans les mois vides. */
 export function lastMonths(finished: Book[], count: number) {
-  const dated = finished.filter(b => b.endDate).sort((a, b) => a.endDate!.localeCompare(b.endDate!));
-  const latest = dated.at(-1)?.endDate;
+  const dated = finished.filter(b => b.endDate).sort((a, b) => b.endDate!.localeCompare(a.endDate!));
+  const latest = dated[0]?.endDate;
   if (!latest) return [];
   const [year, month] = latest.split('-').map(Number);
   return Array.from({ length: count }, (_, i) => {
-    const key = new Date(Date.UTC(year, month - count + i, 1)).toISOString().slice(0, 7);
+    const key = new Date(Date.UTC(year, month - 1 - i, 1)).toISOString().slice(0, 7);
     return { key, books: dated.filter(b => b.endDate!.startsWith(key)) };
-  });
+  }).filter(m => m.books.length > 0);
 }
 
 /** Un coup de cœur commenté, qui change à chaque nouveau livre terminé. */
