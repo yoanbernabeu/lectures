@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { readBooks, reviewOf } from '../utils/books';
+
+const reviews = readBooks.filter(b => reviewOf(b)).length;
+const FILE = 'https://lectures.yoandev.co/lectures.md';
+
+const task = `Pose-moi d'abord 2 ou 3 questions sur mes goûts et sur ce que j'ai envie de lire. Conseille-moi ensuite 3 livres que Yoan a lus et appréciés. Pour chacun, explique pourquoi il peut me plaire, cite sa critique s'il en a écrit une, et donne le lien de la fiche.
+
+N'invente jamais un avis de Yoan : si un livre n'a ni note ni critique, dis-le.`;
+const linkPrompt = `Lis ce fichier : ${FILE}
+C'est le journal de lecture de Yoan, avec ses notes et ses critiques.
+
+${task} Si tu n'arrives pas à ouvrir le fichier, dis-le-moi et arrête-toi là.`;
+const fullPrompt = `Tu trouveras plus bas le journal de lecture de Yoan, avec ses notes et ses critiques.
+
+${task}`;
+const button = 'rounded-full px-6 py-3 text-[15px] font-medium transition-colors disabled:cursor-wait disabled:opacity-60';
+---
+
+<Layout title="Que lire ensuite ? · Lectures · YoanDev" description="Un texte à copier dans votre IA pour qu'elle vous conseille un livre à partir de mes notes et de mes critiques.">
+  <div class="mx-auto max-w-6xl px-4 md:px-6">
+    <PageHeader title="Que lire ensuite ?">
+      Demandez à votre IA. Copiez ce texte dans ChatGPT, Claude, Mistral ou une autre : elle vous conseillera à partir de mes {readBooks.length} lectures et de mes {reviews} critiques.
+    </PageHeader>
+
+    <div data-advice data-full={fullPrompt} class="max-w-3xl">
+      <blockquote data-prompt class="review whitespace-pre-line rounded-md border border-ink-600 bg-ink-800/70 p-6 text-[17px] text-ink-100 [overflow-wrap:anywhere] md:p-8" set:text={linkPrompt} />
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="button" data-copy="link" class={`${button} bg-amber text-ink-900 hover:bg-ink-50`}>Copier le texte</button>
+        <button type="button" data-copy="full" disabled class={`${button} border border-ink-500 text-ink-50 hover:border-amber hover:text-amber`}>Copier avec toutes mes lectures</button>
+      </div>
+      <p data-status role="status" class="mt-4 min-h-6 text-[15px] text-amber"></p>
+
+      <h2 class="mt-10 font-display text-2xl text-ink-50">Votre IA n'arrive pas à ouvrir le lien ?</h2>
+      <p class="mt-3 max-w-[62ch] text-lg leading-relaxed text-ink-200">
+        Toutes ne savent pas lire une page web. Prenez alors le second bouton : il copie aussi le journal entier, et l'IA n'a plus rien à ouvrir. Le texte est long, c'est normal.
+      </p>
+      <p class="mt-6 text-lg text-ink-200">
+        Vous pouvez aussi <a href="/lectures.md" data-astro-reload class="text-link !text-lg">voir le fichier</a>. Et méfiez-vous un peu : une IA peut se tromper, mes vrais avis sont sur les fiches des livres.
+      </p>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  function setup() {
+    const root = document.querySelector<HTMLElement>('[data-advice]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const prompt = root.querySelector<HTMLElement>('[data-prompt]')!;
+    const fullButton = root.querySelector<HTMLButtonElement>('[data-copy="full"]')!;
+    let journal = '';
+
+    // Chargé d'avance : Safari refuse la copie si on attend le réseau après le clic
+    fetch('/lectures.md')
+      .then(res => (res.ok ? res.text() : Promise.reject(res.status)))
+      .then(text => { journal = text; fullButton.disabled = false; })
+      .catch(() => { fullButton.hidden = true; });
+
+    const copy = async (text: string, done: string) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = done;
+      } catch {
+        status.textContent = 'La copie n\'a pas marché. Sélectionnez le texte ci-dessus et copiez-le à la main.';
+      }
+    };
+    root.querySelector('[data-copy="link"]')!.addEventListener('click', () =>
+      copy(prompt.textContent!.trim(), 'Copié. Collez-le dans votre IA.'));
+    fullButton.addEventListener('click', () =>
+      copy(`${root.dataset.full}\n\n---\n\n${journal}`, 'Copié, avec toutes mes lectures. Collez-le dans votre IA.'));
+  }
+  document.addEventListener('astro:page-load', setup);
+</script>

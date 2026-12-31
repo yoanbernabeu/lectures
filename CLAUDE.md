@@ -39,6 +39,7 @@ Static personal reading journal ("lectures.yoandev.co"), built with **Astro 5 + 
 - `src/pages/stats.astro` — reading stats (timeline, monthly heatmap, top authors/genres). Books without `endDate` are excluded from time-based stats.
 - `src/pages/404.astro` — custom 404.
 - `src/pages/rss.xml.ts` — RSS feed of finished books (latest first, review as description).
+- `src/pages/lectures.md.ts` — `/lectures.md`, the whole journal (ratings, reviews, to-read pile) as one text file for AI assistants, served as `text/plain` through `public/_headers`. `src/pages/conseil.astro` — the prompt visitors copy into their own AI, with a link to that file or with its full content.
 - `public/llms.txt` — site description for AI crawlers.
 
 ### SEO / assets
