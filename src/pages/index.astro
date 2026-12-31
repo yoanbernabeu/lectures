@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Cover from '../components/Cover.astro';
 import CoverGlow from '../components/CoverGlow.astro';
+import CurrentReading from '../components/CurrentReading.astro';
 import Stars from '../components/Stars.astro';
 import { allBooks, bookUrl, coverOf, excerpt, formatDate, readBooks, reviewOf, splitVerdict, toReadBooks } from '../utils/books';
 import { lastMonths, pickFavorite } from '../utils/home';
@@ -51,52 +52,60 @@ const jsonLd = {
     })();
   </script>
 
+  <h1 class="sr-only">Lectures, le journal de lecture de Yoan Bernabeu</h1>
   {lead && (
-    <article class="relative isolate">
-      <CoverGlow color={coverOf(lead).color} />
-      <div class="mx-auto max-w-6xl px-4 md:px-6">
-        <h1 class="sr-only">Lectures, le journal de lecture de Yoan Bernabeu</h1>
-        <div class="grid gap-x-16 gap-y-8 pb-16 pt-10 md:grid-cols-[1fr,280px] md:pb-24 md:pt-16 lg:grid-cols-[1fr,360px] lg:gap-x-20">
-          <a href={bookUrl(lead)} tabindex="-1" aria-hidden="true" class="group w-52 self-start md:order-2 md:w-full">
-            <Cover book={lead} width={360} priority morph class="transition duration-700 ease-out group-hover:-translate-y-1 group-hover:shadow-book-hover" />
-          </a>
-          <div>
+    <div class="relative isolate">
+      <CoverGlow color={coverOf(reading[0] ?? lead).color} />
+      <div class:list={['mx-auto grid max-w-6xl gap-x-12 gap-y-12 px-4 pb-16 pt-10 md:px-6 md:pb-24 md:pt-16 lg:gap-x-16', reading.length > 0 && 'md:grid-cols-[1fr,200px] lg:grid-cols-[1fr,260px]']}>
+        {reading.length > 0 ? (
+          <article>
             {leadText.verdict && (
-              <p class="verdict text-[40px] leading-[1.04] text-ink-50 md:text-[56px] lg:text-[68px]">{leadText.verdict}</p>
+              <p class="verdict text-[40px] leading-[1.04] text-ink-50 md:text-[48px] lg:text-[60px]">{leadText.verdict}</p>
             )}
-            <h2 class="mt-6 font-display text-2xl italic tracking-display text-amber md:text-3xl">
-              <a href={bookUrl(lead)} class="decoration-1 underline-offset-4 hover:underline">{lead.title}</a>
-            </h2>
-            <p class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-ink-200">
-              <span>{lead.authors.join(', ')}</span>
-              <Stars rating={lead.rating} />
-              {lead.endDate && <time datetime={lead.endDate}>lu en {formatDate(lead.endDate, { month: 'long', year: 'numeric' })}</time>}
-            </p>
-            {leadText.rest && <p class="review mt-8 max-w-[62ch] text-[19px] text-ink-100">{excerpt(leadText.rest, 700)}</p>}
-          </div>
-        </div>
+            <div class="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-[160px,1fr] lg:grid-cols-[200px,1fr]">
+              <a href={bookUrl(lead)} tabindex="-1" aria-hidden="true" class="group w-40 self-start sm:w-full">
+                <Cover book={lead} width={200} priority morph class="transition duration-700 ease-out group-hover:-translate-y-1 group-hover:shadow-book-hover" />
+              </a>
+              <div>
+                <h2 class="font-display text-2xl italic tracking-display text-amber md:text-3xl">
+                  <a href={bookUrl(lead)} class="decoration-1 underline-offset-4 hover:underline">{lead.title}</a>
+                </h2>
+                <p class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-ink-200">
+                  <span>{lead.authors.join(', ')}</span>
+                  <Stars rating={lead.rating} />
+                  {lead.endDate && <time datetime={lead.endDate}>lu en {formatDate(lead.endDate, { month: 'long', year: 'numeric' })}</time>}
+                </p>
+                {leadText.rest && <p class="review mt-5 text-[18px] text-ink-100">{excerpt(leadText.rest, 700)}</p>}
+              </div>
+            </div>
+          </article>
+        ) : (
+          <article class="grid gap-x-16 gap-y-8 md:grid-cols-[1fr,280px] lg:grid-cols-[1fr,360px] lg:gap-x-20">
+            <a href={bookUrl(lead)} tabindex="-1" aria-hidden="true" class="group w-52 self-start md:order-2 md:w-full">
+              <Cover book={lead} width={360} priority morph class="transition duration-700 ease-out group-hover:-translate-y-1 group-hover:shadow-book-hover" />
+            </a>
+            <div>
+              {leadText.verdict && (
+                <p class="verdict text-[40px] leading-[1.04] text-ink-50 md:text-[56px] lg:text-[68px]">{leadText.verdict}</p>
+              )}
+              <h2 class="mt-6 font-display text-2xl italic tracking-display text-amber md:text-3xl">
+                <a href={bookUrl(lead)} class="decoration-1 underline-offset-4 hover:underline">{lead.title}</a>
+              </h2>
+              <p class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-ink-200">
+                <span>{lead.authors.join(', ')}</span>
+                <Stars rating={lead.rating} />
+                {lead.endDate && <time datetime={lead.endDate}>lu en {formatDate(lead.endDate, { month: 'long', year: 'numeric' })}</time>}
+              </p>
+              {leadText.rest && <p class="review mt-8 max-w-[62ch] text-[19px] text-ink-100">{excerpt(leadText.rest, 700)}</p>}
+            </div>
+          </article>
+        )}
+        {reading.length > 0 && <CurrentReading books={reading} morph class="order-first md:order-none" />}
       </div>
-    </article>
+    </div>
   )}
 
   <div class="mx-auto max-w-6xl px-4 md:px-6">
-    {reading.length > 0 && (
-      <section class="border-b border-ink-50/10 py-10">
-        <h2 class="font-display text-2xl text-ink-50">En ce moment</h2>
-        <ul class="mt-5 flex flex-wrap gap-x-12 gap-y-6">
-          {reading.map(book => (
-            <li class="relative flex items-center gap-4">
-              <Cover book={book} width={64} class="w-16" />
-              <div>
-                <a href={bookUrl(book)} class="card-link font-display text-lg text-ink-50 hover:underline">{book.title}</a>
-                <p class="text-sm text-ink-300">{book.authors.join(', ')}{book.progress ? `, ${book.progress} %` : ''}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
-
     <section aria-labelledby="critiques" class="pt-14 md:pt-20">
       <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
         <h2 id="critiques" class="font-display text-4xl tracking-tightest text-ink-50 md:text-5xl">Critiques récentes</h2>

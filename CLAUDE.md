@@ -30,8 +30,8 @@ Static personal reading journal ("lectures.yoandev.co"), built with **Astro 5 + 
 
 ### Routes
 
-- `src/pages/index.astro` — editorial home: the latest review alone at the top (large cover, `CoverGlow.astro`), then the six previous reviews (one uniform grid, latest first, series not grouped), one rotating favourite, and the last twelve months of reads (one row per month, latest first, empty months skipped). Logic in `src/utils/home.ts`. Old `/?filtre=…&q=…` links redirect to the pages below.
-- `src/pages/bibliotheque.astro` — read/reading books with filters. `src/pages/a-lire.astro` — the to-read pile, kept separate everywhere (`BookSections.astro` on taxonomy pages, excluded from stats rankings).
+- `src/pages/index.astro` — editorial home: the latest review at the top (`CoverGlow.astro`), next to the current reading when there is one (`CurrentReading.astro`, first on mobile; without it the review takes the full width with a large cover), then the six previous reviews (one uniform grid, latest first, series not grouped), one rotating favourite, and the last twelve months of reads (one row per month, latest first, empty months skipped). Logic in `src/utils/home.ts`. Old `/?filtre=…&q=…` links redirect to the pages below.
+- `src/pages/bibliotheque.astro` — read/reading books with filters, current reading (compact) beside the title. `src/pages/a-lire.astro` — the to-read pile, kept separate everywhere (`BookSections.astro` on taxonomy pages, excluded from stats rankings).
 - `src/pages/book/[slug].astro` — canonical per-book page (`slugify(title)`); rich JSON-LD (`Book` with isbn/publisher/pages + `Review`, `BreadcrumbList`), per-book OG image.
 - `src/pages/book/[id].astro` — legacy redirect route (meta refresh + noindex, excluded from sitemap).
 - `src/pages/{auteurs,genres,editeurs}.astro` + `src/pages/{auteur,genre,editeur}/[slug].astro` — taxonomy indexes and detail pages (`src/utils/taxonomies.ts`).

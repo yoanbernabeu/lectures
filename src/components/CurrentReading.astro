@@ -1,0 +1,41 @@
+---
+/** Colonne « En ce moment » : la lecture en cours en grand, les suivantes en petit. Ligne compacte sur mobile, ou partout avec `compact`. */
+import type { Book } from '../types/book';
+import { bookUrl, formatDate } from '../utils/books';
+import Cover from './Cover.astro';
+
+interface Props {
+  books: Book[];
+  /** À n'activer que si le livre n'apparaît pas ailleurs dans la page avec la même transition */
+  morph?: boolean;
+  compact?: boolean;
+  class?: string;
+}
+const { books, morph = false, compact = false, class: className = '' } = Astro.props;
+---
+
+<aside aria-labelledby="en-ce-moment" class={className}>
+  <h2 id="en-ce-moment" class="font-display text-2xl tracking-display text-ink-50">En ce moment, je lis</h2>
+  <ul class="mt-5 grid gap-6">
+    {books.map((book, i) => (
+      <li class:list={['group relative flex items-center gap-5', i === 0 && !compact && 'md:block']}>
+        <Cover
+          book={book} width={260} priority={i === 0} morph={morph}
+          class={`shrink-0 transition duration-700 ease-out group-hover:-translate-y-1 group-hover:shadow-book-hover ${i > 0 ? 'w-16' : compact ? 'w-24' : 'w-24 md:w-full'}`}
+        />
+        <div class:list={['min-w-0', i === 0 && !compact && 'md:mt-5']}>
+          <h3 class:list={['font-display italic leading-snug text-amber', i > 0 ? 'text-lg' : compact ? 'text-xl' : 'text-xl md:text-2xl']}>
+            <a href={bookUrl(book)} class="card-link">{book.title}</a>
+          </h3>
+          <p class="mt-1 text-[15px] text-ink-200">{book.authors.join(', ')}</p>
+          {(book.startDate || book.progress) && (
+            <p class="mt-1 text-sm text-ink-300">
+              {book.startDate && <time datetime={book.startDate}>Depuis le {formatDate(book.startDate, { day: 'numeric', month: 'long' })}</time>}
+              {book.startDate && book.progress ? ', ' : ''}{book.progress ? `${book.progress} %` : ''}
+            </p>
+          )}
+        </div>
+      </li>
+    ))}
+  </ul>
+</aside>
