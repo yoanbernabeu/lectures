@@ -75,4 +75,6 @@ const button = 'rounded-full px-6 py-3 text-[15px] font-medium transition-colors
       copy(`${root.dataset.full}\n\n---\n\n${journal}`, 'Copié, avec toutes mes lectures. Collez-le dans votre IA.'));
   }
   document.addEventListener('astro:page-load', setup);
+  // Script intégré au HTML : en venant d'une autre page du site, il s'exécute après `astro:page-load`
+  setup();
 </script>
