@@ -84,6 +84,11 @@ if (coverUrl) jsonLd.image = coverUrl;
 if (book.description) jsonLd.description = stripHtml(book.description).slice(0, 500);
 const isbn = book.isbn ?? googleData?.isbn;
 if (isbn) jsonLd.isbn = isbn;
+
+// Librairies indépendantes, sans affiliation. Recherche par titre et auteur : beaucoup de nos ISBN
+// sont ceux d'un e-book ou d'une édition épuisée, absents de leur catalogue.
+const bookshopQuery = [book.title.replace(/\s*\([^)]*\)/g, ''), book.authors?.[0]].filter(Boolean).join(' ');
+const bookshopUrl = `https://www.leslibraires.fr/recherche/?${new URLSearchParams({ q: bookshopQuery })}`;
 if (googleData?.publisher) jsonLd.publisher = { '@type': 'Organization', name: googleData.publisher };
 if (googleData?.publishedDate) jsonLd.datePublished = googleData.publishedDate;
 if (googleData?.pageCount) jsonLd.numberOfPages = googleData.pageCount;
@@ -209,6 +214,7 @@ const breadcrumbLd = {
           </dd></>
         )}
         {googleData?.pageCount ? <><dt>Pages</dt><dd>{googleData.pageCount}</dd></> : null}
+        <dt>En librairie</dt><dd><a href={bookshopUrl} target="_blank" rel="noopener noreferrer nofollow" class="text-link">Trouver chez un libraire indépendant</a></dd>
         {(book.babelioBookId || !book.googleBooksId.startsWith('local:')) && (
           <><dt>Ailleurs</dt><dd class="flex flex-wrap gap-x-4">
             {book.babelioBookId && <a href={`https://www.babelio.com/livres/_/${book.babelioBookId}`} target="_blank" rel="noopener noreferrer" class="text-link">Babelio</a>}
