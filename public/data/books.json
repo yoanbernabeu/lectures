@@ -1479,7 +1479,7 @@
         "nouvelles"
       ],
       "endDate": "2025-09-20",
-      "rating": null,
+      "rating": 4,
       "abandoned": false,
       "favorite": false,
       "title": "La Vie secrète des robots",
@@ -1488,7 +1488,8 @@
       ],
       "imageUrl": "",
       "description": "",
-      "startDate": "2025-09-05"
+      "startDate": "2025-09-05",
+      "comment": "Les plus humains du lot sont souvent ceux qu'on a mis au rebut. Bot 9 en est la preuve : un vieux robot dépassé, réveillé pour une tâche dont personne ne veut, et qui se révèle bien plus débrouillard que prévu. Il est drôle, têtu, attachant, et le retrouver dans la dernière nouvelle referme joliment le recueil. L'autre texte qui reste en tête, c'est Joe 33 %. Un soldat y est réparé après chaque combat, jusqu'à ce que ses prothèses intelligentes aient, elles, très envie de rester en vie. L'idée est absurde, on en sourit, puis on se rend compte de ce qu'elle raconte sur la guerre et sur ceux qu'on y renvoie. Comme dans tout recueil, certaines nouvelles marquent moins que d'autres, mais ces deux-là valent à elles seules le détour."
     },
     {
       "id": "8ca47ca1-dca6-4dde-a225-33d0c1e64bc1",
